@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Team — staff badge cards closing the about page
+   Three upright ID badges on the page white: accent header band with a
+   lanyard slot, a portrait window with film + pointer effects, and a
+   tinted role strip along the bottom edge.
+   ========================================================================== */
+
+.team {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0 var(--section-space);
+  color: var(--color-ink);
+}
+
+.team__inner {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- Heading ------------------------------------------------------------- */
+
+.team__head {
+  margin-block-end: 2.5rem;
+  text-align: center;
+}
+
+.team__title {
+  font-size: clamp(1.5rem, 1.2rem + 1.15vw, 2rem);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+/* --- Grid & badge accents ------------------------------------------------ */
+
+.team__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 19.5rem;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.team__item {
+  --accent: var(--amber-400);
+  --accent-strong: var(--amber-700);
+  --accent-soft: var(--amber-100);
+  --card-rot: -1.1deg;
+  position: relative;
+}
+
+.team__item--coo {
+  --accent: var(--red-400);
+  --accent-strong: var(--red-600);
+  --accent-soft: var(--red-100);
+  --card-rot: 0.9deg;
+}
+
+.team__item--cto {
+  --accent: var(--blue-400);
+  --accent-strong: var(--blue-600);
+  --accent-soft: var(--blue-100);
+  --card-rot: -0.7deg;
+}
+
+/* --- Badge card ---------------------------------------------------------- */
+
+.team__card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1.2rem 2.2rem -1.5rem rgb(0 17 53 / 0.38);
+  transform: rotate(var(--card-rot));
+  transition:
+    transform 420ms var(--ease-spring),
+    box-shadow 420ms var(--ease-out);
+  will-change: transform;
+}
+
+.team__band {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 2.4rem;
+  border-block-end: 2px solid var(--color-ink);
+  background-color: var(--accent);
+  background-image: radial-gradient(circle, rgb(0 17 53 / 0.16) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+.team__screw {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0.1rem 0.08rem rgb(0 17 53 / 0.45))
+    drop-shadow(0 0 1px rgb(0 17 53 / 0.5));
+  transform-origin: 50% 50%;
+}
+
+.team__plate {
+  position: relative;
+  margin: 0.85rem 0.85rem 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.team__clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 7;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+  background-color: var(--blue-200);
+  box-shadow: 0.16rem 0.2rem 0 var(--color-ink);
+}
+
+.team__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  user-select: none;
+  filter: saturate(1.02) contrast(1.01);
+  transition: filter var(--duration-normal) var(--ease-out);
+}
+
+/* --- Plate effects (film + pointer halftone) ----------------------------- */
+
+.team__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(circle, rgb(0 17 53 / 0.24) 1.3px, transparent 1.9px);
+  background-size: 12px 12px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--dots-r1, 18rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 13rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 15rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 11rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  mask-image:
+    radial-gradient(circle var(--dots-r1, 18rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 13rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 15rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 11rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.team__film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.team__film-grain,
+.team__film-vignette,
+.team__film-flicker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.team__film-grain {
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+}
+
+.team__film-vignette {
+  background: radial-gradient(ellipse 115% 95% at 50% 46%, transparent 50%, rgb(0 17 53 / 0.2) 100%);
+}
+
+.team__film-flicker {
+  background: radial-gradient(ellipse at 50% 42%, rgb(255 246 228 / 0.85) 0%, rgb(255 246 228 / 0.45) 55%, rgb(255 246 228 / 0) 100%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: team-film-flicker 11s linear infinite;
+}
+
+.team__item--ceo .team__film-flicker {
+  animation-delay: -3.1s;
+}
+
+.team__item--coo .team__film-flicker {
+  animation-delay: -7.2s;
+}
+
+.team__item--cto .team__film-flicker {
+  animation-delay: -10.1s;
+}
+
+@keyframes team-film-flicker {
+  0%,
+  11%,
+  15%,
+  45%,
+  50%,
+  76%,
+  81%,
+  100% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.05;
+  }
+
+  13% {
+    opacity: 0.014;
+  }
+
+  14% {
+    opacity: 0.042;
+  }
+
+  47% {
+    opacity: 0.028;
+  }
+
+  78% {
+    opacity: 0.047;
+  }
+
+  79.5% {
+    opacity: 0.014;
+  }
+
+  80.5% {
+    opacity: 0.034;
+  }
+}
+
+/* --- Copy ---------------------------------------------------------------- */
+
+.team__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0;
+  text-align: center;
+}
+
+.team__name {
+  padding: 0.95rem 0.9rem 0.8rem;
+  font-size: 1.15rem;
+  font-weight: var(--weight-extrabold);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.team__role {
+  margin-block-start: auto;
+  padding: 0.42rem 0.75rem 0.48rem;
+  border-block-start: 2px solid var(--color-ink);
+  background-color: var(--accent-soft);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.6;
+  transition: background-color 420ms var(--ease-out);
+}
+
+/* --- Hover & pointer effects --------------------------------------------- */
+
+.js .team__item.is-revealed .team__screw {
+  animation: team-screw-tighten 1.15s both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + 280ms);
+}
+
+@keyframes team-screw-tighten {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.5rem) rotate(-450deg) scale(1.2);
+    animation-timing-function: cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translateY(-0.08rem) rotate(-330deg) scale(1.08);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.35, 1);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translateY(0) rotate(-45deg) scale(1.01);
+    animation-timing-function: cubic-bezier(0.35, 0.55, 0.4, 1);
+  }
+
+  88% {
+    transform: translateY(0) rotate(5deg) scale(0.98);
+    animation-timing-function: ease-out;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.team__card.is-hovered .team__dots {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .team__card:hover,
+  .team__card.is-hovered {
+    box-shadow: 0 1.8rem 2.8rem -1.5rem rgb(0 17 53 / 0.45);
+    transform: translateY(-0.45rem) rotate(0deg) scale(1.01);
+  }
+
+  .team__card:hover .team__role,
+  .team__card.is-hovered .team__role {
+    background-color: var(--accent);
+  }
+
+  .team__card:hover .team__dots,
+  .team__card.is-hovered .team__dots {
+    opacity: 1;
+  }
+
+  .team__card:hover .team__img,
+  .team__card.is-hovered .team__img {
+    filter: saturate(1.08) contrast(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team__film-grain,
+  .team__film-flicker {
+    display: none;
+  }
+
+  .js .team__item.is-revealed .team__screw {
+    animation: none;
+  }
+}
+
+/* --- Desktop tier (>1200px) ---------------------------------------------- */
+
+@media (min-width: 1201px) {
+  .team__head {
+    margin-block-end: 3.35rem;
+  }
+
+  .team__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 2.15rem;
+    max-width: 60rem;
+  }
+
+  .team__plate {
+    margin: 0.95rem 0.95rem 0;
+  }
+
+  .team__clip {
+    border-radius: 14px;
+  }
+
+  .team__name {
+    padding: 1.05rem 1rem 0.85rem;
+    font-size: 1.3rem;
+  }
+
+  .team__role {
+    padding: 0.45rem 1rem 0.52rem;
+    font-size: 0.875rem;
+  }
+}

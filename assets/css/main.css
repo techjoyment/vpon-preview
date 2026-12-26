@@ -1,0 +1,24 @@
+/* VPON — CSS entry point.
+   Import order: tokens → fonts → reset → base → motion → components. */
+
+@import "./tokens.css";
+@import "./fonts.css";
+@import "./reset.css";
+@import "./base.css";
+@import "./animations.css";
+@import "./components/button.css";
+@import "./components/header.css";
+@import "./components/lang-switch.css";
+@import "./components/cta-bar.css";
+@import "./components/hero.css";
+@import "./components/stats.css";
+@import "./components/partners.css";
+@import "./components/project-slider.css";
+@import "./components/employer.css";
+@import "./components/culture.css";
+@import "./components/mission.css";
+@import "./components/team.css";
+@import "./components/contact.css";
+@import "./components/request.css";
+@import "./components/footer.css";
+@import "./components/chat.css";

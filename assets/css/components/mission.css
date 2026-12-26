@@ -1,0 +1,449 @@
+/* ==========================================================================
+   Mission — comic mission sheet with a layered street-to-sky plate
+   Asymmetric spread: a tilted sky plate tucked behind an inked note sheet,
+   taped at the edge, with a target stamp and film + pointer effects.
+   ========================================================================== */
+
+.mission {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 8vw, 4.5rem) var(--section-space);
+  color: var(--color-ink);
+}
+
+.mission__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- Heading ------------------------------------------------------------- */
+
+.mission__head {
+  max-width: 32rem;
+  margin-inline: auto;
+  margin-block-end: 2rem;
+  text-align: start;
+}
+
+.mission__title {
+  font-size: clamp(1.5rem, 1.2rem + 1.15vw, 2rem);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+/* --- Grid & sheet layout ------------------------------------------------- */
+
+.mission__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.mission__copy {
+  position: relative;
+  z-index: 2;
+  margin-block-start: -1.65rem;
+  margin-inline-start: 0.85rem;
+}
+
+.mission__note {
+  position: relative;
+  padding: 1.65rem 1.25rem 1.4rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 20px 14px 24px 16px;
+  background: linear-gradient(180deg, var(--color-surface) 32%, var(--amber-50) 100%);
+  box-shadow:
+    0.42rem 0.5rem 0 var(--amber-300),
+    0 1.2rem 2.2rem -1.5rem rgb(0 17 53 / 0.35);
+  transform: rotate(0.7deg);
+}
+
+/* Strip of tape pinning the sheet to the plate */
+.mission__note::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -0.78rem;
+  inset-inline-end: 1.45rem;
+  width: 3.9rem;
+  height: 1.32rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.28rem;
+  background-color: var(--amber-300);
+  box-shadow: 0.12rem 0.14rem 0 rgb(0 17 53 / 0.85);
+  transform: rotate(3.5deg);
+  pointer-events: none;
+}
+
+.mission__lead {
+  position: relative;
+  z-index: 1;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.95;
+  color: var(--color-text-soft);
+  text-align: start;
+}
+
+.mission__statement {
+  position: relative;
+  z-index: 1;
+  margin-block-start: 0.95rem;
+  padding-inline-start: 1rem;
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.32rem);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.8;
+  color: var(--color-ink);
+  text-align: start;
+}
+
+.mission__statement::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.4rem 0.45rem;
+  inset-inline-start: 0;
+  width: 0.3rem;
+  border-radius: 999px;
+  background-color: var(--amber-500);
+}
+
+.mission__text {
+  position: relative;
+  z-index: 1;
+  margin-block-start: 0.8rem;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.95;
+  color: var(--color-text-soft);
+  text-align: start;
+}
+
+/* --- Plate --------------------------------------------------------------- */
+
+.mission__media {
+  --slab-x: -0.5rem;
+  --slab-y: 0.55rem;
+  position: relative;
+  z-index: 1;
+  order: -1;
+}
+
+.mission__frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 26px 17px 23px 15px;
+  background-color: var(--blue-200);
+  box-shadow: 0 1.2rem 2.4rem -1.5rem rgb(0 17 53 / 0.4);
+  transform: rotate(-1.1deg);
+  transform-origin: 50% 55%;
+  transition:
+    transform 460ms var(--ease-spring),
+    box-shadow 460ms var(--ease-out);
+  will-change: transform;
+}
+
+.mission__stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mission__clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--blue-200);
+}
+
+.mission__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  user-select: none;
+  filter: saturate(1.03) contrast(1.01);
+  transition: filter var(--duration-normal) var(--ease-out);
+}
+
+/* Blue paper sheet tucked behind the frame */
+.mission__slab {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 2px solid var(--color-ink);
+  border-radius: 26px 17px 23px 15px;
+  background-color: var(--blue-400);
+  transform: translate(var(--slab-x), var(--slab-y)) rotate(1.35deg);
+  transition: transform 460ms var(--ease-spring);
+  pointer-events: none;
+}
+
+/* Target stamp on the plate */
+.mission__sticker {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 0.95rem;
+  inset-inline-end: 0.95rem;
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 34% 42% 30% 40% / 38% 32% 44% 32%;
+  background-color: var(--amber-400);
+  box-shadow: 0.16rem 0.2rem 0 var(--color-ink);
+  color: var(--color-ink);
+  transform: rotate(-7deg);
+  transition:
+    transform 420ms var(--ease-spring),
+    box-shadow 420ms var(--ease-spring);
+  pointer-events: none;
+}
+
+.mission__sticker .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* --- Plate effects (film + pointer halftone) ----------------------------- */
+
+.mission__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(circle, rgb(0 17 53 / 0.24) 1.3px, transparent 1.9px);
+  background-size: 12px 12px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--dots-r1, 18rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 13rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 15rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 11rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  mask-image:
+    radial-gradient(circle var(--dots-r1, 18rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 13rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 15rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 11rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.mission__film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mission__film-grain,
+.mission__film-vignette,
+.mission__film-flicker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mission__film-grain {
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+}
+
+.mission__film-vignette {
+  background: radial-gradient(ellipse 118% 96% at 50% 44%, transparent 52%, rgb(0 17 53 / 0.2) 100%);
+}
+
+.mission__film-flicker {
+  background: radial-gradient(ellipse at 50% 40%, rgb(255 249 238 / 0.9) 0%, rgb(255 249 238 / 0.48) 55%, rgb(255 249 238 / 0) 100%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: mission-film-flicker 12s linear infinite;
+  animation-delay: -4.7s;
+}
+
+@keyframes mission-film-flicker {
+  0%,
+  12%,
+  16%,
+  46%,
+  51%,
+  77%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+
+  13% {
+    opacity: 0.05;
+  }
+
+  14% {
+    opacity: 0.014;
+  }
+
+  15% {
+    opacity: 0.042;
+  }
+
+  48% {
+    opacity: 0.028;
+  }
+
+  79% {
+    opacity: 0.047;
+  }
+
+  80.5% {
+    opacity: 0.014;
+  }
+
+  81.5% {
+    opacity: 0.034;
+  }
+}
+
+/* --- Hover & pointer effects --------------------------------------------- */
+
+.mission__frame.is-hovered .mission__dots {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mission__frame:hover,
+  .mission__frame.is-hovered {
+    box-shadow: 0 1.8rem 2.8rem -1.5rem rgb(0 17 53 / 0.45);
+    transform: rotate(0deg) translateY(-0.35rem);
+  }
+
+  .mission__frame:hover + .mission__slab,
+  .mission__frame.is-hovered + .mission__slab {
+    transform: translate(calc(var(--slab-x) - 0.28rem), calc(var(--slab-y) + 0.22rem)) rotate(2.3deg);
+  }
+
+  .mission__frame:hover .mission__sticker,
+  .mission__frame.is-hovered .mission__sticker {
+    box-shadow: 0.22rem 0.28rem 0 var(--color-ink);
+    transform: rotate(5deg) scale(1.09);
+  }
+
+  .mission__frame:hover .mission__dots,
+  .mission__frame.is-hovered .mission__dots {
+    opacity: 1;
+  }
+
+  .mission__frame:hover .mission__img,
+  .mission__frame.is-hovered .mission__img {
+    filter: saturate(1.08) contrast(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission__film-grain,
+  .mission__film-flicker {
+    display: none;
+  }
+}
+
+/* --- Desktop tier (>1200px) ---------------------------------------------- */
+
+@media (min-width: 1201px) {
+  .mission {
+    padding-block-start: 4.75rem;
+  }
+
+  .mission__head {
+    max-width: none;
+    margin-inline: 0;
+    margin-block-end: 2.85rem;
+  }
+
+  .mission__grid {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: 2rem;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .mission__copy {
+    grid-column: 1;
+    grid-row: 1;
+    margin-block-start: 0;
+    margin-inline-start: 0;
+    margin-inline-end: -5rem;
+  }
+
+  .mission__media {
+    --slab-x: -0.7rem;
+    --slab-y: 0.8rem;
+    grid-column: 2;
+    grid-row: 1;
+    order: initial;
+  }
+
+  .mission__note {
+    padding: 2rem 1.85rem 1.8rem;
+    border-radius: 22px 15px 26px 18px;
+    box-shadow:
+      0.55rem 0.65rem 0 var(--amber-300),
+      0 1.5rem 2.6rem -1.6rem rgb(0 17 53 / 0.38);
+    transform: rotate(0.8deg);
+  }
+
+  .mission__note::before {
+    inset-inline-end: 1.7rem;
+    width: 4.4rem;
+    height: 1.45rem;
+  }
+
+  .mission__statement {
+    margin-block-start: 1.05rem;
+    padding-inline-start: 1.15rem;
+    font-size: 1.3rem;
+  }
+
+  .mission__lead {
+    font-size: 1rem;
+    line-height: 2.05;
+  }
+
+  .mission__text {
+    margin-block-start: 0.95rem;
+    font-size: 1rem;
+    line-height: 2.05;
+  }
+
+  .mission__frame {
+    border-radius: 30px 19px 26px 17px;
+    transform: rotate(-1.15deg);
+  }
+
+  .mission__clip {
+    aspect-ratio: 16 / 10;
+  }
+
+  .mission__slab {
+    border-radius: 30px 19px 26px 17px;
+  }
+
+  .mission__sticker {
+    inset-block-start: 1.15rem;
+    inset-inline-end: 1.15rem;
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+
+  .mission__sticker .icon {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+}

@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Chat — floating hero launcher docked to the bottom-right corner on both
+   tiers, with a speech-bubble tip above it. Tapping it opens a chat-styled
+   FAQ: a full-screen modal on the mobile tier (base) and a popover box
+   above the launcher on the desktop tier. Questions and answers reuse the
+   employer speech-bubble recipe (ink border, hard offset shadow, rounded
+   card, small rotated-square tail) as live text. The launcher image stays
+   plain: round, clickable, no artwork effects.
+   ========================================================================== */
+
+.chat {
+  --chat-lane: 1rem;
+  --chat-avatar: 3rem;
+}
+
+/* --- Launcher ------------------------------------------------------------- */
+
+.chat__launcher {
+  position: fixed;
+  right: var(--chat-lane);
+  bottom: var(--chat-lane);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: calc(100vw - 2 * var(--chat-lane));
+}
+
+.chat__avatar {
+  width: var(--chat-avatar);
+  height: var(--chat-avatar);
+  border-radius: 100%;
+  object-fit: cover;
+}
+
+.chat__tip {
+  display: block;
+  position: relative;
+  max-width: 11rem;
+  margin-block-end: 0.75rem;
+  padding: 0.55em 0.95em;
+  border: 2px solid var(--color-ink);
+  border-radius: 1em;
+  background-color: var(--color-surface);
+  box-shadow: 0.2em 0.26em 0 var(--color-ink);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-fast);
+}
+
+.chat__tip::after {
+  content: "";
+  position: absolute;
+  bottom: calc(-0.375em - 2px);
+  inset-inline-start: 0.9em;
+  width: 0.75em;
+  height: 0.75em;
+  border-left: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  background-color: var(--color-surface);
+  transform: rotate(-45deg);
+}
+
+.chat.is-open .chat__tip {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --- Panel: mobile tier is a full-screen modal ----------------------------- */
+
+.chat__panel {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-fast);
+}
+
+.chat.is-open .chat__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out),
+    visibility 0s;
+}
+
+.chat__panel:focus,
+.chat__panel:focus-visible {
+  outline: none;
+}
+
+.chat__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.chat__title {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+}
+
+.chat__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 100%;
+  background-color: var(--color-surface);
+  box-shadow: 0.12em 0.16em 0 var(--color-ink);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.chat__close:hover {
+  background-color: var(--amber-100);
+}
+
+.chat__close:active {
+  transform: translate(0.08em, 0.1em);
+  box-shadow: 0.04em 0.06em 0 var(--color-ink);
+}
+
+/* --- Thread ---------------------------------------------------------------- */
+
+.chat__thread {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 17 53 / 0.3) transparent;
+}
+
+.chat__msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  max-width: 88%;
+  animation: chat-msg-in var(--duration-normal) var(--ease-out) both;
+}
+
+.chat__msg--hero {
+  align-self: flex-start;
+}
+
+.chat__msg--user {
+  align-self: flex-end;
+}
+
+.chat__msg-avatar {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 100%;
+  object-fit: cover;
+}
+
+/* --- Speech bubbles (same recipe as the employer bubbles) ------------------ */
+
+.chat__bubble {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0.62em 0.95em;
+  border: 2px solid var(--color-ink);
+  border-radius: 1.05em;
+  background-color: var(--chat-fill, var(--color-surface));
+  box-shadow: 0.2em 0.26em 0 var(--color-ink);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.55;
+  text-align: start;
+  text-wrap: pretty;
+}
+
+.chat__bubble::after {
+  content: "";
+  position: absolute;
+  bottom: calc(-0.375em - 2px);
+  width: 0.75em;
+  height: 0.75em;
+  border-left: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  background-color: var(--chat-fill, var(--color-surface));
+  transform: rotate(-45deg);
+}
+
+.chat__bubble--hero {
+  --chat-fill: var(--blue-50);
+  border-end-start-radius: 0.45em;
+  white-space: pre-line;
+}
+
+.chat__bubble--hero::after {
+  inset-inline-start: 0.7em;
+}
+
+.chat__bubble--user {
+  --chat-fill: var(--amber-50);
+  border-end-end-radius: 0.45em;
+}
+
+.chat__bubble--user::after {
+  inset-inline-end: 0.7em;
+}
+
+/* --- Question buttons (the still-unasked FAQ items at the thread's end) ---- */
+
+.chat__asks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.chat__asks:empty {
+  display: none;
+}
+
+.chat__ask {
+  max-width: 88%;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.chat__ask:hover {
+  --chat-fill: var(--amber-100);
+}
+
+.chat__ask:active {
+  transform: translate(0.1em, 0.12em);
+  box-shadow: 0.06em 0.08em 0 var(--color-ink);
+}
+
+@keyframes chat-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Desktop tier: popover box above the launcher -------------------------- */
+
+@media (min-width: 1201px) {
+  .chat {
+    --chat-lane: 2rem;
+    --chat-avatar: 4rem;
+  }
+
+  .chat__panel {
+    inset: auto;
+    right: var(--chat-lane);
+    bottom: calc(var(--chat-lane) + var(--chat-avatar) + 1.125rem);
+    width: 22.5rem;
+    height: min(38rem, calc(100dvh - 9.5rem));
+    border: 3px solid var(--color-ink);
+    border-radius: 1.375rem;
+    box-shadow: 0.4rem 0.5rem 0 var(--color-ink);
+    overflow: hidden;
+  }
+
+  .chat__head {
+    padding: 0.75rem 1rem;
+  }
+}

@@ -1,0 +1,461 @@
+/* ==========================================================================
+   Hero — comic panel staging the crowd scene + levitating cutout, with a
+   hand-inked caption box in the start corner.
+   The stage is one SVG with a 16:9 viewBox (1920×1080) so the cutout stays
+   registered to the backdrop at every width; the frame crops via "slice".
+   Frames are an ink plate with uneven insets (variable stroke thickness)
+   around an inner clipped plate, not a uniform CSS border.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  padding-block: calc(var(--header-height) + var(--space-8)) var(--section-space);
+}
+
+.hero__inner {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- Comic panel --------------------------------------------------------- */
+
+.hero__frame {
+  position: relative;
+  padding: 2px 1.5px 3px 2px;
+  border-radius: 26px 18px 24px 16px;
+  background-color: var(--color-ink);
+  box-shadow:
+    0 14px 28px -18px rgb(0 17 53 / 0.35),
+    0 2px 6px -3px rgb(0 17 53 / 0.1);
+  transform: rotate(-0.5deg);
+}
+
+.hero__clip {
+  position: relative;
+  overflow: hidden;
+  height: clamp(23rem, 48vw + 16rem, 39.5rem);
+  border-radius: 24px 16px 21px 14px;
+  background-color: var(--blue-200);
+}
+
+.hero__stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__float {
+  animation: hero-hover 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes hero-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-28px);
+  }
+}
+
+/* Chest badge — sits inside the SVG float group so it stays pinned to the
+   suit through the bob, the reveal and the pointer parallax at every width */
+.hero__chest-badge-disc {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 5;
+}
+
+/* Pointer-reactive halftone: a CSS-drawn dot grid (no image) revealed through
+   a union of four feathered blobs around the cursor. Two blobs ride the lead
+   spot and two trail a lagging spot, while hero.js re-randomizes their offsets
+   and sizes on every entry so the patch stretches while moving and never
+   reads as a clean circle. */
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(circle, rgb(0 17 53 / 0.24) 1.3px, transparent 1.9px);
+  background-size: 12px 12px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--dots-r1, 16rem) at calc(var(--hero-dots-x, 50%) + var(--dots-x1, 40px)) calc(var(--hero-dots-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 12rem) at calc(var(--hero-dots-x, 50%) + var(--dots-x2, -56px)) calc(var(--hero-dots-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 14rem) at calc(var(--hero-dots-lx, 50%) + var(--dots-x3, 22px)) calc(var(--hero-dots-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 10rem) at calc(var(--hero-dots-lx, 50%) + var(--dots-x4, -36px)) calc(var(--hero-dots-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  mask-image:
+    radial-gradient(circle var(--dots-r1, 16rem) at calc(var(--hero-dots-x, 50%) + var(--dots-x1, 40px)) calc(var(--hero-dots-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 12rem) at calc(var(--hero-dots-x, 50%) + var(--dots-x2, -56px)) calc(var(--hero-dots-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 14rem) at calc(var(--hero-dots-lx, 50%) + var(--dots-x3, 22px)) calc(var(--hero-dots-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 10rem) at calc(var(--hero-dots-lx, 50%) + var(--dots-x4, -36px)) calc(var(--hero-dots-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.hero__panel.is-hovered .hero__dots {
+  opacity: 1;
+}
+
+/* Film layer — animated grain on a canvas (painted by film.js) over a soft
+   navy vignette and an occasional faint warm flicker. Kept deliberately low:
+   grain blends through "overlay", each flicker peak tops out around 5%. */
+.hero__film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__film-grain,
+.hero__film-vignette,
+.hero__film-flicker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__film-grain {
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+}
+
+.hero__film-vignette {
+  background: radial-gradient(ellipse 115% 95% at 50% 46%, transparent 50%, rgb(0 17 53 / 0.16) 100%);
+}
+
+.hero__film-flicker {
+  background: radial-gradient(ellipse at 50% 42%, rgb(255 246 228 / 0.85) 0%, rgb(255 246 228 / 0.45) 55%, rgb(255 246 228 / 0) 100%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: hero-film-flicker 11s linear infinite;
+}
+
+@keyframes hero-film-flicker {
+  0%,
+  11%,
+  15%,
+  45%,
+  50%,
+  76%,
+  81%,
+  100% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.05;
+  }
+
+  13% {
+    opacity: 0.014;
+  }
+
+  14% {
+    opacity: 0.042;
+  }
+
+  47% {
+    opacity: 0.028;
+  }
+
+  78% {
+    opacity: 0.047;
+  }
+
+  79.5% {
+    opacity: 0.014;
+  }
+
+  80.5% {
+    opacity: 0.034;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__film-grain,
+  .hero__film-flicker {
+    display: none;
+  }
+}
+
+/* --- Caption box --------------------------------------------------------- */
+
+.hero__caption {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 0.75rem);
+  margin-block-start: -1.75rem;
+}
+
+/* Base tier: on the home and portfolio heroes the caption rides further up
+   onto the artwork so the opening copy clears the fold without scrolling;
+   the about hero keeps its landscape-plate placement */
+@media (max-width: 1200px) {
+  .hero:not(.hero--about) .hero__caption {
+    margin-block-start: clamp(-10rem, calc(-5rem - 10vw), -6rem);
+  }
+}
+
+.hero__box {
+  position: relative;
+  padding: 1.625rem 1.25rem 1.625rem;
+  border-radius: 28px 18px 26px 16px;
+  background-color: var(--color-ink);
+  box-shadow:
+    0 14px 28px -18px rgb(0 17 53 / 0.32),
+    0 2px 6px -3px rgb(0 17 53 / 0.08);
+  transform: rotate(0.8deg);
+}
+
+/* Paper plate inside the ink silhouette leaves an uneven, hand-inked ring */
+.hero__box::before {
+  content: "";
+  position: absolute;
+  inset: 2px 1.5px 3px 2px;
+  border-radius: 26px 16px 23px 14px;
+  background-color: var(--color-surface);
+}
+
+.hero__title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.625rem, 1.25rem + 1.45vw, 2.25rem);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.hero__title-brand {
+  color: var(--color-primary);
+}
+
+.hero__checks {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  margin-block-start: 0.875rem;
+}
+
+.hero__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+
+.hero__check-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.hero__check-icon .icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.hero__desc {
+  position: relative;
+  z-index: 1;
+  margin-block-start: 0.625rem;
+  color: var(--color-text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.hero__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 0.5rem;
+  margin-block-start: 1.125rem;
+}
+
+.hero__actions .btn {
+  height: 2.75rem;
+  padding-inline: 0.9375rem;
+  font-size: 0.8125rem;
+  gap: 0.375rem;
+}
+
+.hero__actions .btn:hover .icon {
+  transform: translateX(-0.1875rem);
+}
+
+/* --- Desktop tier (>1200px) ---------------------------------------------- */
+
+@media (min-width: 1201px) {
+  .hero {
+    padding-block-start: calc(var(--header-height) + var(--space-10));
+  }
+
+  .hero__inner {
+    display: grid;
+  }
+
+  .hero__panel,
+  .hero__caption {
+    grid-area: 1 / 1;
+  }
+
+  .hero__frame {
+    padding: 2.5px 2px 3.5px 2.5px;
+    border-radius: 38px 24px 34px 20px;
+    box-shadow:
+      0 28px 56px -30px rgb(0 17 53 / 0.38),
+      0 6px 16px -8px rgb(0 17 53 / 0.12);
+    transform: rotate(-0.6deg);
+  }
+
+  .hero__clip {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 35px 22px 30px 17px;
+  }
+
+  .hero__caption {
+    align-self: end;
+    justify-self: start;
+    z-index: 2;
+    width: clamp(29rem, 35vw, 30rem);
+    margin-block-start: 0;
+    margin-block-end: -2.25rem;
+    margin-inline-start: -1rem;
+  }
+
+  .hero__box {
+    padding: 2.25rem 2rem 2.25rem;
+    border-radius: 34px 22px 30px 18px;
+    box-shadow:
+      0 22px 44px -24px rgb(0 17 53 / 0.34),
+      0 4px 12px -6px rgb(0 17 53 / 0.1);
+    transform: rotate(1.2deg);
+  }
+
+  .hero__box::before {
+    inset: 2.5px 2px 3.5px 2.5px;
+    border-radius: 31px 20px 26px 15px;
+  }
+
+  .hero__checks {
+    gap: 0.5rem;
+    margin-block-start: 1rem;
+  }
+
+  .hero__check {
+    font-size: 0.9375rem;
+  }
+
+  .hero__desc {
+    margin-block-start: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .hero__actions {
+    gap: 1.75rem 0.75rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .hero__actions .btn {
+    height: 3rem;
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
+    gap: 0.4375rem;
+  }
+}
+
+/* --- Museum variant (portfolio page) ------------------------------------- */
+
+/* Flat image plate drifts inside the clipped frame, so it carries a bleed on
+   every side to cover the parallax travel */
+.hero--museum .hero__parallax {
+  position: absolute;
+  inset: -1.5rem;
+}
+
+.hero--museum .hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 18% 50%;
+  user-select: none;
+}
+
+@media (min-width: 1201px) {
+  .hero--museum .hero__img {
+    object-position: 50% 50%;
+  }
+
+  /* Mirrored caption corner: bottom-left instead of home's bottom-right */
+  .hero--museum .hero__caption {
+    justify-self: end;
+    margin-inline-start: 0;
+    margin-inline-end: -1rem;
+  }
+}
+
+/* --- About variant (about page) ------------------------------------------ */
+
+/* The stats strip follows directly, so its own padding sets the gap */
+.hero--about {
+  padding-block-end: 0;
+}
+
+/* Landscape plate on the mobile tier so the full VPON lettering stays in frame;
+   the parallax bleed is desktop-only travel room and would crop the word here */
+.hero--about .hero__clip {
+  height: auto;
+  aspect-ratio: 1792 / 1024;
+}
+
+.hero--about .hero__parallax {
+  inset: 0;
+}
+
+/* Centered crowd plate keeps the VPON lettering in frame on narrow crops */
+.hero--about .hero__img {
+  object-position: 50% 50%;
+}
+
+@media (min-width: 1201px) {
+  .hero--about .hero__clip {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero--about .hero__parallax {
+    inset: -1.5rem;
+  }
+
+  /* About-caption corner: top-right, distinct from home (bottom-right)
+     and museum/portfolio (bottom-left) */
+  .hero--about .hero__caption {
+    align-self: start;
+    justify-self: start;
+    margin-block-start: -0.75rem;
+    margin-block-end: 0;
+    margin-inline-start: -1rem;
+    margin-inline-end: 0;
+  }
+
+  .hero--about .hero__box {
+    transform: rotate(-1.1deg);
+  }
+}

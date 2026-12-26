@@ -1,0 +1,120 @@
+/* VPON — Base element styles (RTL-first via logical properties, light only) */
+
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  background-color: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-weight: var(--weight-extrabold);
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--weight-bold);
+}
+
+h1 {
+  font-size: var(--text-4xl);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+}
+
+h3 {
+  font-size: var(--text-2xl);
+}
+
+h4 {
+  font-size: var(--text-xl);
+}
+
+h5 {
+  font-size: var(--text-lg);
+}
+
+h6 {
+  font-size: var(--text-base);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: var(--weight-bold);
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+::selection {
+  background-color: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+/* Locale switch guard: set by the inline head script when a non-default
+   locale is stored, removed once i18n applies the dictionary. */
+html.i18n-loading body {
+  visibility: hidden;
+}
+
+/* Custom cursor — desktop tier with a fine pointer (mouse/trackpad) only.
+   Lego hand image 30×40, hotspot on the fingertip. */
+@media (min-width: 1201px) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("../images/cursor-lego.png") 2 1, auto;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: url("../images/cursor-lego.png") 2 1, pointer;
+  }
+}

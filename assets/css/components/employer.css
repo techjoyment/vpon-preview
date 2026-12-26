@@ -1,0 +1,1575 @@
+/* ==========================================================================
+   Employer — three numbered comic panels staging the employer's side of the
+   story. Each plate sits in an inked frame; speech bubbles are simple HTML
+   balloons layered over the unclipped stage (on the artwork, inside the
+   frame) beside the speaker's head, never over the face, with a short CSS
+   tail at the lower corner pointing down toward the speaker. employer.js
+   pops each bubble open from its tail and lets its words land one after
+   another.
+   ========================================================================== */
+
+.employer {
+  position: relative;
+  padding-block-end: var(--section-space);
+  /* Landing offset for the hero anchor: clears the header (html scroll-padding)
+     plus the number-1 sticker overhanging above the first frame. */
+  scroll-margin-top: 1.5rem;
+}
+
+.employer__inner {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.employer__flow {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.employer__step {
+  position: relative;
+  transform: rotate(var(--step-rot, 0deg));
+}
+
+.employer__step--1 {
+  --step-rot: -0.9deg;
+  margin-inline-end: 0.25rem;
+}
+
+.employer__step--2 {
+  --step-rot: 1.1deg;
+  z-index: 1;
+  margin-inline-start: 0.75rem;
+}
+
+.employer__step--3 {
+  --step-rot: -0.7deg;
+  z-index: 2;
+  margin-inline-end: 0.5rem;
+}
+
+.employer__step--4 {
+  --step-rot: 0.8deg;
+  z-index: 3;
+  margin-inline-start: 0.35rem;
+  /* The intro balloon sits on the step, outside the frame, so the step is the
+     container its cqw units resolve against. */
+  container-type: inline-size;
+}
+
+.employer__step--5 {
+  --step-rot: -0.6deg;
+  z-index: 4;
+  margin-inline-end: 0.4rem;
+}
+
+.employer__step--6 {
+  --step-rot: 0.6deg;
+  z-index: 5;
+  margin-inline-start: 0.45rem;
+}
+
+.employer__step--7 {
+  --step-rot: 0.7deg;
+  z-index: 6;
+  margin-inline-start: 0.6rem;
+}
+
+.employer__step--8 {
+  --step-rot: -0.5deg;
+  z-index: 7;
+  margin-inline-end: 0.7rem;
+}
+
+.employer__step--9 {
+  --step-rot: 0.4deg;
+  z-index: 8;
+  margin-inline-start: 0.5rem;
+}
+
+.employer__step--10 {
+  --step-rot: -0.6deg;
+  z-index: 9;
+  margin-inline-end: 0.6rem;
+}
+
+.employer__step--11 {
+  --step-rot: 0.5deg;
+  z-index: 10;
+  margin-inline-start: 0.55rem;
+}
+
+.employer__step--12 {
+  --step-rot: -0.5deg;
+  z-index: 11;
+  margin-inline-end: 0.6rem;
+}
+
+.employer__step--13 {
+  --step-rot: 0.45deg;
+  z-index: 12;
+  margin-inline-start: 0.45rem;
+}
+
+.employer__step--14 {
+  --step-rot: -0.45deg;
+  z-index: 13;
+  margin-inline-end: 0.5rem;
+}
+
+/* --- Panel frame --------------------------------------------------------- */
+
+.employer__frame {
+  position: relative;
+  overflow: hidden;
+  padding: 2px 1.5px 3px 2px;
+  border-radius: 24px 16px 22px 14px;
+  background-color: var(--color-ink);
+  box-shadow:
+    0 12px 26px -16px rgb(0 17 53 / 0.35),
+    0 2px 6px -3px rgb(0 17 53 / 0.1);
+}
+
+/* Stage holds the clipped image plus the unclipped bubble layer */
+.employer__stage {
+  position: relative;
+  container-type: inline-size;
+}
+
+.employer__clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1376 / 768;
+  border-radius: 22px 14px 20px 12px;
+  background-color: var(--blue-200);
+}
+
+.employer__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* --- Plate effects ------------------------------------------------------- */
+
+/* Pointer-reactive halftone — same dot grid as the hero's, revealed through a
+   union of four feathered blobs around the cursor (two ride the lead spot,
+   two trail a lagging spot; panel-fx.js sets the blob geometry per hover). */
+.employer__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(circle, rgb(0 17 53 / 0.24) 1.3px, transparent 1.9px);
+  background-size: 12px 12px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--dots-r1, 16rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 12rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 14rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 10rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  mask-image:
+    radial-gradient(circle var(--dots-r1, 16rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 12rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 14rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 10rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.employer__frame.is-hovered .employer__dots {
+  opacity: 1;
+}
+
+/* Film layer — the hero's recipe: animated canvas grain (film.js) over a
+   soft navy vignette and an occasional faint warm flicker, phase-shifted per
+   panel so the three plates never flicker in unison. */
+.employer__film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.employer__film-grain,
+.employer__film-vignette,
+.employer__film-flicker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.employer__film-grain {
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+}
+
+.employer__film-vignette {
+  background: radial-gradient(ellipse 115% 95% at 50% 46%, transparent 50%, rgb(0 17 53 / 0.16) 100%);
+}
+
+.employer__film-flicker {
+  background: radial-gradient(ellipse at 50% 42%, rgb(255 246 228 / 0.85) 0%, rgb(255 246 228 / 0.45) 55%, rgb(255 246 228 / 0) 100%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: employer-film-flicker 11s linear infinite;
+}
+
+.employer__step--1 .employer__film-flicker {
+  animation-delay: -2.4s;
+}
+
+.employer__step--2 .employer__film-flicker {
+  animation-delay: -6.1s;
+}
+
+.employer__step--3 .employer__film-flicker {
+  animation-delay: -8.8s;
+}
+
+.employer__step--5 .employer__film-flicker {
+  animation-delay: -4.9s;
+}
+
+.employer__step--6 .employer__film-flicker {
+  animation-delay: -7.3s;
+}
+
+.employer__step--7 .employer__film-flicker {
+  animation-delay: -1.7s;
+}
+
+.employer__step--8 .employer__film-flicker {
+  animation-delay: -5.6s;
+}
+
+.employer__step--9 .employer__film-flicker {
+  animation-delay: -3.8s;
+}
+
+.employer__step--10 .employer__film-flicker {
+  animation-delay: -6.6s;
+}
+
+.employer__step--11 .employer__film-flicker {
+  animation-delay: -9.4s;
+}
+
+.employer__step--12 .employer__film-flicker {
+  animation-delay: -7.9s;
+}
+
+.employer__step--13 .employer__film-flicker {
+  animation-delay: -2.8s;
+}
+
+.employer__step--14 .employer__film-flicker {
+  animation-delay: -5.1s;
+}
+
+@keyframes employer-film-flicker {
+  0%,
+  11%,
+  15%,
+  45%,
+  50%,
+  76%,
+  81%,
+  100% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.05;
+  }
+
+  13% {
+    opacity: 0.014;
+  }
+
+  14% {
+    opacity: 0.042;
+  }
+
+  47% {
+    opacity: 0.028;
+  }
+
+  78% {
+    opacity: 0.047;
+  }
+
+  79.5% {
+    opacity: 0.014;
+  }
+
+  80.5% {
+    opacity: 0.034;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .employer__film-grain,
+  .employer__film-flicker {
+    display: none;
+  }
+}
+
+/* Number sticker riding the start corner of the frame */
+.employer__num {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: -1.05rem;
+  inset-inline-start: -0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%;
+  background-color: var(--amber-400);
+  box-shadow: 3px 4px 0 var(--color-ink);
+  color: var(--color-ink);
+  font-size: 1.3rem;
+  font-weight: var(--weight-extrabold);
+  line-height: 1;
+  transform: rotate(var(--num-rot, -8deg));
+}
+
+.employer__step--1 .employer__num {
+  --num-rot: -9deg;
+}
+
+.employer__step--2 .employer__num {
+  --num-rot: 6deg;
+}
+
+.employer__step--3 .employer__num {
+  --num-rot: -4deg;
+}
+
+.employer__step--5 .employer__num {
+  --num-rot: 5deg;
+}
+
+.employer__step--6 .employer__num {
+  --num-rot: -5deg;
+}
+
+.employer__step--7 .employer__num {
+  --num-rot: 4deg;
+}
+
+.employer__step--8 .employer__num {
+  --num-rot: -7deg;
+}
+
+.employer__step--9 .employer__num {
+  --num-rot: 6deg;
+}
+
+.employer__step--10 .employer__num {
+  --num-rot: -3deg;
+}
+
+.employer__step--11 .employer__num {
+  --num-rot: 3deg;
+}
+
+.employer__step--12 .employer__num {
+  --num-rot: -6deg;
+}
+
+.employer__step--13 .employer__num {
+  --num-rot: -2deg;
+}
+
+.employer__step--14 .employer__num {
+  --num-rot: 2deg;
+}
+
+/* Entrance — the sticker pops and twists onto its corner a beat after its
+   plate starts revealing (data-reveal on the badge, delay set in markup). */
+.js .employer__num[data-reveal] {
+  transform: rotate(calc(var(--num-rot, -8deg) * 2.4 + 14deg)) scale(0.3);
+  transition:
+    opacity 420ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--reveal-delay, 0ms);
+}
+
+.js .employer__num[data-reveal].is-revealed {
+  transform: rotate(var(--num-rot, -8deg)) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .employer__num[data-reveal] {
+    opacity: 1;
+    transform: rotate(var(--num-rot, -8deg));
+    transition: none;
+  }
+}
+
+/* --- Speech bubbles ------------------------------------------------------ */
+
+.employer__bubble {
+  --bubble-fill: var(--color-surface);
+  --bub-line: 2px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: var(--origin, 50% 100%);
+}
+
+.js .employer__bubble {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Fallback when motion is reduced or GSAP is unavailable */
+.employer.is-static .employer__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.employer__bubble-body {
+  position: absolute;
+  left: var(--bx, 50%);
+  top: var(--by, 15%);
+  width: var(--bw, 44cqw);
+  font-size: clamp(0.72rem, 3.05cqw, 1.5rem);
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotate(var(--brot, 0deg));
+}
+
+.employer__bubble-card {
+  position: relative;
+  padding: 0.8em 1.1em;
+  border: var(--bub-line) solid var(--color-ink);
+  background-color: var(--bubble-fill);
+  box-shadow: 0.22em 0.28em 0 var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* Rounded balloon with the lower corner on the tail side softened */
+.employer__bubble-card--balloon {
+  border-radius: 1.1em 1.1em 1.1em 0.5em;
+}
+
+.employer__bubble-card--balloon-end {
+  border-radius: 1.1em 1.1em 0.5em 1.1em;
+}
+
+.employer__bubble-card--pill {
+  padding: 0.8em 1.5em;
+  border-radius: 999px;
+}
+
+.employer__bubble-card--rect {
+  padding: 0.85em 1.05em;
+  border-radius: 0.65em;
+}
+
+.employer__bubble-card--rounded {
+  border-radius: 1.05em;
+}
+
+.employer__bubble-text {
+  position: relative;
+  z-index: 1;
+  font-size: 1em;
+  font-weight: var(--weight-bold);
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+
+.employer__word {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* Short tail — a rotated square whose two bordered sides continue the card
+   outline and whose fill hides the card border where it joins */
+.employer__bubble-card::after {
+  content: "";
+  position: absolute;
+  bottom: calc(-0.5em - var(--bub-line));
+  width: 1em;
+  height: 1em;
+  background-color: var(--bubble-fill);
+}
+
+.employer__bubble--1a .employer__bubble-card::after,
+.employer__bubble--6a .employer__bubble-card::after,
+.employer__bubble--7a .employer__bubble-card::after,
+.employer__bubble--10a .employer__bubble-card::after {
+  left: var(--tail-inset, 0.7em);
+  border-left: var(--bub-line) solid var(--color-ink);
+  border-bottom: var(--bub-line) solid var(--color-ink);
+  transform: rotate(-45deg);
+}
+
+.employer__bubble--1b .employer__bubble-card::after,
+.employer__bubble--2a .employer__bubble-card::after,
+.employer__bubble--3a .employer__bubble-card::after,
+.employer__bubble--4b .employer__bubble-card::after {
+  right: var(--tail-inset, 1em);
+  border-right: var(--bub-line) solid var(--color-ink);
+  border-bottom: var(--bub-line) solid var(--color-ink);
+  transform: rotate(45deg);
+}
+
+/* Narrator caption from off-frame carries no tail: drop the base tail square */
+.employer__bubble--7b .employer__bubble-card::after,
+.employer__bubble--8a .employer__bubble-card::after,
+.employer__bubble--9a .employer__bubble-card::after,
+.employer__bubble--11a .employer__bubble-card::after,
+.employer__bubble--12a .employer__bubble-card::after,
+.employer__bubble--13a .employer__bubble-card::after {
+  content: none;
+}
+
+/* Placement (mobile tier first) — every balloon sits on the artwork inside
+   the frame, beside the speaker's head but clear of the face; --origin is the
+   tail point the pop animation scales from. */
+.employer__bubble--1a {
+  --bx: 65%;
+  --by: 16.5%;
+  --bw: 46cqw;
+  --brot: 1.5deg;
+  --tail-inset: 0.6em;
+  --origin: 46% 27%;
+}
+
+.employer__bubble--1b {
+  --bx: 22%;
+  --by: 15%;
+  --bw: 42cqw;
+  --brot: -2deg;
+  --tail-inset: 1.3em;
+  --bubble-fill: var(--amber-50);
+  --origin: 37% 25%;
+}
+
+.employer__bubble--2a {
+  --bx: 18%;
+  --by: 30%;
+  --bw: 34cqw;
+  --brot: -1deg;
+  --tail-inset: 0.9em;
+  --origin: 30% 50%;
+}
+
+.employer__bubble--3a {
+  --bx: 26%;
+  --by: 15%;
+  --bw: 50cqw;
+  --brot: 1.2deg;
+  --tail-inset: 1.1em;
+  --bubble-fill: var(--red-50);
+  --origin: 46% 30%;
+}
+
+/* --- Step 4 — the hero steps in ------------------------------------------ */
+
+/* The hero's intro balloon is wide and sits in the open sky at the top-left.
+   The hero stands far to its right, so the tail mounts sideways on the right
+   edge and points across the panel at him instead of hanging from a corner
+   (borders top+right, rotated 45deg, corner aimed straight right).
+   Desktop moves the balloon to the hero's right instead — see the desktop tier. */
+.employer__bubble--4a {
+  --bx: 22%;
+  --by: 30.5%;
+  --bw: 40cqw;
+  --brot: -1.2deg;
+  --bubble-fill: var(--blue-50);
+  --origin: 42% 32%;
+}
+
+.employer__bubble--4a .employer__bubble-body {
+  font-size: clamp(0.55rem, 2.6cqw, 1.5rem);
+}
+
+.employer__bubble--4a .employer__bubble-card::after {
+  right: calc(-0.5em - var(--bub-line));
+  top: var(--tail-top, 48%);
+  bottom: auto;
+  border-top: var(--bub-line) solid var(--color-ink);
+  border-right: var(--bub-line) solid var(--color-ink);
+  transform: rotate(45deg);
+}
+
+.employer__line {
+  display: block;
+}
+
+/* The employer's stunned echo beside his head */
+.employer__bubble--4b {
+  --bx: 26%;
+  --by: 63%;
+  --bw: 19.5cqw;
+  --brot: -2deg;
+  --tail-inset: 0.9em;
+  --bubble-fill: var(--amber-50);
+  --origin: 32% 75%;
+}
+
+.employer__bubble--4b .employer__bubble-text {
+  font-size: 1.1em;
+}
+
+/* --- Step 5 — out through the window ------------------------------------- */
+
+/* The employer's yell sits in the dark blur left of his face, tail mounted
+   sideways on its right edge and pointing right at his cheek (borders
+   top+right, rotated 45deg, corner aimed straight right). */
+.employer__bubble--5a {
+  --bx: 13%;
+  --by: 33%;
+  --bw: 25cqw;
+  --brot: -1.8deg;
+  --bubble-fill: var(--amber-50);
+  --origin: 25.5% 35%;
+}
+
+.employer__bubble--5a .employer__bubble-text {
+  font-size: 1.1em;
+}
+
+.employer__bubble--5a .employer__bubble-card::after {
+  right: calc(-0.5em - var(--bub-line));
+  top: var(--tail-top, 46%);
+  bottom: auto;
+  border-top: var(--bub-line) solid var(--color-ink);
+  border-right: var(--bub-line) solid var(--color-ink);
+  transform: rotate(45deg);
+}
+
+/* --- Step 6 — the hero explains ------------------------------------------ */
+
+/* The hero's line hangs in the open sky above him; the tail drops from the
+   balloon's lower-left corner and the inset lines it up over his head. */
+.employer__bubble--6a {
+  --bx: 35.5%;
+  --by: 22%;
+  --bw: 68cqw;
+  --brot: -1.1deg;
+  --tail-inset: 3.6em;
+  --origin: 17% 43%;
+}
+
+/* --- Step 7 — the sleeping shift ----------------------------------------- */
+
+/* The Zzzz balloon floats above the sleeper's cap; its lower-left tail points
+   down-left at his mouth. The narrator's line lives in a separate bubble on
+   the empty floor at the lower-right corner. */
+.employer__bubble--7a {
+  --bx: 84%;
+  --by: 17%;
+  --bw: 27cqw;
+  --brot: -2deg;
+  --tail-inset: 0.2em;
+  --origin: 74% 17%;
+}
+
+.employer__zzz {
+  font-size: 2.2em;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.employer__bubble--7b {
+  --bx: 65%;
+  --by: 78%;
+  --bw: 66cqw;
+  --brot: 0.9deg;
+  --origin: 80% 88%;
+}
+
+/* --- Step 8 — the burst pipe --------------------------------------------- */
+
+/* Corner caption over the empty lower-left floor, clear of the burst and the
+   seated woman. */
+.employer__bubble--8a {
+  --bx: 54%;
+  --by: 78%;
+  --bw: min(84cqw, 52rem);
+  --brot: 0.9deg;
+  --origin: 12% 94%;
+}
+
+/* --- Step 9 — the scalable arm ------------------------------------------- */
+
+/* Narrator caption over the open sky at the upper-left, clear of the blue
+   controller in the hero's hand. */
+.employer__bubble--9a {
+  --bx: 50%;
+  --by: 33%;
+  --bw: min(82cqw, 46rem);
+  --brot: -0.8deg;
+  --origin: 50% 22%;
+}
+
+.employer__bubble--9a .employer__bubble-body {
+  font-size: clamp(0.72rem, 1.25cqw, 1.15rem);
+}
+
+/* --- Step 10 — the follow-up question ------------------------------------ */
+
+/* Speech balloon in the open sky at the upper-right, above the raised hand,
+   with its lower-left tail angled toward the boss. */
+.employer__bubble--10a {
+  --bx: 82%;
+  --by: 15.3%;
+  --bw: 30cqw;
+  --brot: 1.3deg;
+  --tail-inset: 1.2em;
+  --origin: 75% 24%;
+}
+
+/* --- Step 11 — the network ------------------------------------------------ */
+
+/* Narrator caption low on the plate, over the floor and console on the narrow
+   tier; the desktop tier moves it to the upper-right band over the blurred
+   distant crowd rows, clear of the hero and the front row's helmets. No tail. */
+.employer__bubble--11a {
+  --bx: 50%;
+  --by: 72%;
+  --bw: min(88cqw, 46rem);
+  --brot: 0.9deg;
+  --origin: 84% 84%;
+}
+
+.employer__bubble--11a .employer__bubble-body {
+  font-size: clamp(0.72rem, 1.25cqw, 1.15rem);
+}
+
+/* --- Step 12 — the platform ----------------------------------------------- */
+
+/* Narrator caption low on the plate over the rooftop deck on the narrow tier;
+   the desktop tier slides it to the open lower-right corner of the deck. No
+   tail. */
+.employer__bubble--12a {
+  --bx: 50%;
+  --by: 72%;
+  --bw: min(88cqw, 46rem);
+  --brot: 1deg;
+  --origin: 86% 82%;
+}
+
+.employer__bubble--12a .employer__bubble-body {
+  font-size: clamp(0.72rem, 1.25cqw, 1.15rem);
+}
+
+/* --- Step 13 — the reporting dashboard ------------------------------------ */
+
+/* Narrator caption low on the plate over the desk front on the narrow tier;
+   the desktop tier lifts it to the top of the plate, right of the crane. No
+   tail. */
+.employer__bubble--13a {
+  --bx: 50%;
+  --by: 72%;
+  --bw: min(88cqw, 46rem);
+  --brot: -0.7deg;
+  --origin: 42% 80%;
+}
+
+.employer__bubble--13a .employer__bubble-body {
+  font-size: clamp(0.72rem, 1.25cqw, 1.15rem);
+}
+
+/* --- Step 14 — the call to action ----------------------------------------- */
+
+/* On the narrow tier the hero's closing line hangs right below his smile
+   with the tail on the card's top edge pointing straight up at his mouth;
+   the desktop tier swings the balloon beside his head instead — see below.
+   The type floor is a step smaller than the narrator captions so the copy
+   holds two lines at phone widths. */
+.employer__bubble--14a {
+  --bx: 50%;
+  --by: 64.5%;
+  --bw: min(95cqw, 30rem);
+  --brot: -0.5deg;
+  --tail-inset: 46.6%;
+  --bubble-fill: var(--blue-50);
+  --origin: 48% 42%;
+}
+
+.employer__bubble--14a .employer__bubble-body {
+  font-size: clamp(0.66rem, 1.25cqw, 1.15rem);
+}
+
+.employer__bubble--14a .employer__bubble-card::after {
+  top: calc(-0.5em - var(--bub-line));
+  bottom: auto;
+  left: var(--tail-inset, 46.6%);
+  border-top: var(--bub-line) solid var(--color-ink);
+  border-left: var(--bub-line) solid var(--color-ink);
+  transform: rotate(45deg);
+}
+
+/* The hero's primary button rides inside the balloon, one size down with a
+   short extrusion so its base stays inside the card's bottom padding. */
+.employer__bubble-cta {
+  --btn-side: 0.3125em;
+  --btn-drop: 0.1875em;
+  display: flex;
+  width: fit-content;
+  height: 2.25rem;
+  margin-block-start: 0.5rem;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+  gap: 0.3125rem;
+  font-size: 0.75rem;
+}
+
+.employer__bubble-cta:hover .icon {
+  transform: translateX(-0.1875rem);
+}
+
+/* --- Mobile tier (<=1200px) ---------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .employer__flow {
+    gap: 1.75rem;
+  }
+
+  /* Let bubbles overhang the frame edges so the artwork stays unobstructed;
+     .employer__clip still clips the image, grain, and halftone dots. */
+  .employer__frame {
+    overflow: visible;
+  }
+
+  /* Per-panel breathing room only where a bubble hangs above or below */
+  .employer__step--1 {
+    margin-block-start: 0;
+  }
+
+  .employer__step--3 {
+    margin-block-start: 0.4rem;
+  }
+
+  .employer__step--4 {
+    margin-block-start: 1.65rem;
+  }
+
+  .employer__step--7,
+  .employer__step--8,
+  .employer__step--11,
+  .employer__step--12,
+  .employer__step--13 {
+    margin-block-end: 2.35rem;
+  }
+
+  .employer__step--9 {
+    margin-block-end: 3.1rem;
+  }
+
+  .employer__step--14 {
+    margin-block-end: 4.5rem;
+  }
+
+  /* Slightly trimmer bubble padding on mobile keeps captions compact */
+  .employer__bubble-card {
+    padding: 0.6em 0.85em;
+  }
+
+  .employer__bubble-card--pill {
+    padding: 0.55em 1.05em;
+  }
+
+  /* Step 1 — pull both bubbles inside the frame with diagonal comic stagger */
+  .employer__bubble--1a {
+    --bx: 66%;
+    --by: 16%;
+    --bw: 44cqw;
+    --brot: 1.6deg;
+    --tail-inset: 0.6em;
+    --origin: 50% 24%;
+  }
+
+  .employer__bubble--1b {
+    --bx: 21%;
+    --by: 35%;
+    --bw: 41cqw;
+    --brot: -2.2deg;
+    --tail-inset: 1em;
+    --origin: 36% 42%;
+  }
+
+  .employer__bubble--1a .employer__bubble-body,
+  .employer__bubble--1b .employer__bubble-body {
+    font-size: clamp(0.68rem, 2.55cqw, 1.05rem);
+  }
+
+  /* Step 2 — widen slightly so it sits cleanly beside the boss's cheek */
+  .employer__bubble--2a {
+    --bx: 20%;
+    --by: 32%;
+    --bw: 39cqw;
+    --brot: -1deg;
+    --tail-inset: 0.85em;
+    --origin: 34% 48%;
+  }
+
+  .employer__bubble--2a .employer__bubble-body {
+    font-size: clamp(0.68rem, 2.55cqw, 1.05rem);
+  }
+
+  /* Step 3 — float above the top edge so the angry face stays clear */
+  .employer__bubble--3a {
+    --bx: 46%;
+    --by: 11%;
+    --bw: 80cqw;
+    --brot: 0.8deg;
+    --tail-inset: 38%;
+    --origin: 48% 22%;
+  }
+
+  .employer__bubble--3a .employer__bubble-body {
+    font-size: clamp(0.7rem, 2.6cqw, 1.05rem);
+  }
+
+  /* Step 4 — VPON's intro sits above-right pointing down to VPON (right),
+     while the boss's shocked echo sits to his left pointing right to his mouth. */
+  .employer__bubble--4a {
+    --bx: 49%;
+    --by: 3%;
+    --bw: 82cqw;
+    --brot: -0.6deg;
+    --origin: 65% 18%;
+  }
+
+  .employer__bubble--4a .employer__bubble-body {
+    font-size: clamp(0.66rem, 2.3cqw, 1rem);
+  }
+
+  .employer__bubble--4a .employer__bubble-card {
+    border-radius: 1.05em 1.05em 0.5em 1.05em;
+  }
+
+  .employer__bubble--4a .employer__bubble-card::after {
+    right: 30%;
+    top: auto;
+    bottom: calc(-0.5em - var(--bub-line));
+    border-top: 0;
+    border-right: var(--bub-line) solid var(--color-ink);
+    border-bottom: var(--bub-line) solid var(--color-ink);
+    transform: rotate(45deg);
+  }
+
+  .employer__bubble--4b {
+    --bx: 18%;
+    --by: 48%;
+    --bw: 22cqw;
+    --brot: -1.8deg;
+    --origin: 29% 48%;
+  }
+
+  .employer__bubble--4b .employer__bubble-body {
+    font-size: clamp(0.72rem, 2.75cqw, 1.15rem);
+  }
+
+  .employer__bubble--4b .employer__bubble-card::after {
+    right: calc(-0.5em - var(--bub-line));
+    top: 38%;
+    bottom: auto;
+    border-bottom: 0;
+    border-top: var(--bub-line) solid var(--color-ink);
+    border-right: var(--bub-line) solid var(--color-ink);
+    transform: rotate(45deg);
+  }
+
+  /* Step 5 — keep clear beside the flying boss's mouth */
+  .employer__bubble--5a {
+    --bx: 14%;
+    --by: 31%;
+    --bw: 25cqw;
+    --brot: -1.8deg;
+    --origin: 26% 34%;
+  }
+
+  .employer__bubble--5a .employer__bubble-body {
+    font-size: clamp(0.74rem, 2.85cqw, 1.15rem);
+  }
+
+  /* Step 6 — stay inside the open grey sky above VPON, clear of the skeleton */
+  .employer__bubble--6a {
+    --bx: 30%;
+    --by: 13%;
+    --bw: 56cqw;
+    --brot: -0.9deg;
+    --tail-inset: 1.8em;
+    --origin: 18% 36%;
+  }
+
+  .employer__bubble--6a .employer__bubble-body {
+    font-size: clamp(0.66rem, 2.4cqw, 1rem);
+  }
+
+  /* Step 7 — keep Zzzz over the cap, hang the caption along the bottom edge */
+  .employer__bubble--7a {
+    --bx: 78%;
+    --by: 19%;
+    --bw: 24cqw;
+    --brot: -2deg;
+    --tail-inset: 0.25em;
+    --origin: 70% 24%;
+  }
+
+  .employer__bubble--7b {
+    --bx: 50%;
+    --by: 103%;
+    --bw: 92cqw;
+    --brot: 0.5deg;
+    --origin: 50% 96%;
+  }
+
+  .employer__bubble--7b .employer__bubble-body {
+    font-size: clamp(0.68rem, 2.35cqw, 1rem);
+  }
+
+  /* Step 8 — hang along the bottom edge so the burst pipe and woman stay clear */
+  .employer__bubble--8a {
+    --bx: 50%;
+    --by: 103%;
+    --bw: 94cqw;
+    --brot: -0.4deg;
+    --origin: 50% 96%;
+  }
+
+  .employer__bubble--8a .employer__bubble-body {
+    font-size: clamp(0.68rem, 2.35cqw, 1rem);
+  }
+
+  /* Step 9 — hang below the frame so the +/- controller is fully visible */
+  .employer__bubble--9a {
+    --bx: 50%;
+    --by: 106%;
+    --bw: 94cqw;
+    --brot: 0.4deg;
+    --origin: 50% 96%;
+  }
+
+  .employer__bubble--9a .employer__bubble-body {
+    font-size: clamp(0.66rem, 2.25cqw, 0.98rem);
+  }
+
+  /* Step 10 — move to the open top-left sky, clear of badge 10 */
+  .employer__bubble--10a {
+    --bx: 19%;
+    --by: 19%;
+    --bw: 29cqw;
+    --brot: -1.4deg;
+    --tail-inset: 0.9em;
+    --origin: 28% 30%;
+  }
+
+  .employer__bubble--10a .employer__bubble-body {
+    font-size: clamp(0.72rem, 2.65cqw, 1.1rem);
+  }
+
+  .employer__bubble--10a .employer__bubble-card {
+    border-radius: 1.1em 1.1em 0.5em 1.1em;
+  }
+
+  .employer__bubble--10a .employer__bubble-card::after {
+    left: auto;
+    right: var(--tail-inset, 0.9em);
+    border-left: 0;
+    border-right: var(--bub-line) solid var(--color-ink);
+    border-bottom: var(--bub-line) solid var(--color-ink);
+    transform: rotate(45deg);
+  }
+
+  /* Steps 11, 12, 13 — hang across the bottom edge so VPON, tablet, crane,
+     dashboard, and radar stay unobstructed. */
+  .employer__bubble--11a,
+  .employer__bubble--12a,
+  .employer__bubble--13a {
+    --bx: 50%;
+    --by: 104%;
+    --bw: 94cqw;
+    --origin: 50% 96%;
+  }
+
+  .employer__bubble--11a {
+    --brot: 0.45deg;
+  }
+
+  .employer__bubble--12a {
+    --brot: -0.4deg;
+  }
+
+  .employer__bubble--13a {
+    --brot: 0.35deg;
+  }
+
+  .employer__bubble--11a .employer__bubble-body,
+  .employer__bubble--12a .employer__bubble-body,
+  .employer__bubble--13a .employer__bubble-body {
+    font-size: clamp(0.67rem, 2.25cqw, 0.98rem);
+  }
+
+  /* Step 14 — hang below VPON with the top tail pointing straight up at him */
+  .employer__bubble--14a {
+    --bx: 50%;
+    --by: 112%;
+    --bw: 94cqw;
+    --brot: -0.35deg;
+    --tail-inset: 47%;
+    --origin: 50% 92%;
+  }
+
+  .employer__bubble--14a .employer__bubble-body {
+    font-size: clamp(0.68rem, 2.25cqw, 1rem);
+  }
+}
+
+/* --- Desktop tier (>1200px) ---------------------------------------------- */
+
+@media (min-width: 1201px) {
+  .employer__flow {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .employer__step {
+    margin-inline: 0;
+  }
+
+  .employer__step--1 {
+    --step-rot: -0.6deg;
+    grid-column: 1 / span 8;
+    z-index: 1;
+  }
+
+  .employer__step--2 {
+    --step-rot: 0.9deg;
+    grid-column: 8 / span 5;
+    z-index: 2;
+    margin-block-start: -5.5rem;
+  }
+
+  .employer__step--3 {
+    --step-rot: -0.5deg;
+    grid-column: 2 / span 9;
+    z-index: 3;
+    margin-block-start: -2.25rem;
+  }
+
+  /* Steps 4 and 5 are a follow-on pair read right to left. 4 takes the right
+     eight columns; 5 takes the left seven and stretches five rem further
+     left past the container edge, so both plates read at the same size. 5
+     sits above 4, dropped well below its top edge: it overlaps 4's
+     lower-left background strip while its top edge stays clear of the
+     employer and the echo bubble (4b) beside his head. */
+  .employer__step--4 {
+    --step-rot: 0.45deg;
+    grid-row: 4;
+    grid-column: 1 / span 8;
+    z-index: 4;
+    margin-block-start: -1.75rem;
+  }
+
+  .employer__step--5 {
+    --step-rot: -0.4deg;
+    grid-row: 4;
+    grid-column: 6 / span 7;
+    z-index: 5;
+    margin-block-start: 13.5rem;
+    margin-inline-end: -5rem;
+  }
+
+  /* Step 6 takes ten columns on the right, a size up from the 4/5 pair. Its
+     top strip overlaps the bottom of step 5, staying over that plate's
+     background-and-shards band so no character is covered. */
+  .employer__step--6 {
+    --step-rot: 0.35deg;
+    grid-row: 5;
+    grid-column: 1 / span 10;
+    z-index: 6;
+    margin-block-start: -2.25rem;
+  }
+
+  /* Steps 7 and 8 sit side by side with a slight stagger: 7 on the right
+     tucked a little over step 6's bottom edge, 8 on the left lower and on
+     top, overlapping only 7's blurred left background strip. */
+  .employer__step--7 {
+    --step-rot: 0.5deg;
+    grid-row: 6;
+    grid-column: 1 / span 7;
+    z-index: 7;
+    margin-block-start: -2.25rem;
+  }
+
+  .employer__step--8 {
+    --step-rot: -0.45deg;
+    grid-row: 6;
+    grid-column: 6 / span 7;
+    z-index: 8;
+    margin-block-start: 4.5rem;
+  }
+
+  /* Step 9 closes the story full-width on its own row below the 7/8 pair. */
+  .employer__step--9 {
+    --step-rot: -0.35deg;
+    grid-row: 7;
+    grid-column: 1 / span 12;
+    z-index: 9;
+    margin-block-start: 1rem;
+  }
+
+  /* Step 10 answers back as a smaller plate centred below step 9; its top
+     strip overlaps step 9's lower edge by a narrow band. */
+  .employer__step--10 {
+    --step-rot: 0.45deg;
+    grid-row: 8;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(100% * 7 / 12);
+    z-index: 10;
+    margin-block-start: -4.5rem;
+  }
+
+  /* Steps 11 and 12 close the story as a staggered pair read right to left,
+     a size larger than the 7/8 pair: each takes eight columns and bleeds up
+     to seven rem past the container edge on its outer side. Near the 1200px
+     breakpoint the centered container leaves less than that between its edge
+     and the viewport gutter, so the bleed shrinks fluidly and each plate
+     narrows by the same amount: the outer edges keep the page gutter from the
+     viewport while the inner edges, and the two-column overlap between them,
+     stay put. From 1424px up the full seven-rem bleed applies. 11 sits on the
+     right, its top edge lapping one rem over step 10's lower edge in a band
+     below the glowing tablet; 12 sits on the left, dropped lower on top.
+     Their two-column overlap takes only the far edge of 11's cape, leaving
+     the hero whole and step 10 clear above. */
+  .employer__step--11,
+  .employer__step--12 {
+    --pair-bleed: min(7rem, 50vw - 37.5rem);
+    width: calc(100% * 8 / 12 - 7rem + var(--pair-bleed));
+  }
+
+  .employer__step--11 {
+    --step-rot: -0.3deg;
+    grid-row: 9;
+    grid-column: 1 / -1;
+    justify-self: start;
+    z-index: 11;
+    margin-block-start: -1rem;
+    margin-inline-start: calc(var(--pair-bleed) * -1);
+  }
+
+  .employer__step--12 {
+    --step-rot: 0.45deg;
+    grid-row: 9;
+    grid-column: 1 / -1;
+    justify-self: end;
+    z-index: 12;
+    margin-block-start: 4.5rem;
+    margin-inline-end: calc(var(--pair-bleed) * -1);
+  }
+
+  /* Step 13 closes the story as a centred plate the size of the 11/12 pair,
+     on its own row below them, resetting the side margin of the narrow tier. */
+  .employer__step--13 {
+    --step-rot: 0.4deg;
+    grid-row: 10;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(100% * 8 / 12);
+    z-index: 13;
+    margin-block-start: 1rem;
+  }
+
+  /* Step 14 closes the story as a full-width plate, a size up from the
+     centred 8-column step 13 above it, resetting the side margin of the
+     narrow tier. Its top band laps over step 13's lower edge like step 10
+     over 9, staying on the desk front below the dashboard. */
+  .employer__step--14 {
+    --step-rot: 0.3deg;
+    grid-row: 11;
+    grid-column: 1 / -1;
+    z-index: 14;
+    margin-block-start: -4.5rem;
+  }
+
+  .employer__frame {
+    padding: 2.5px 2px 3.5px 2.5px;
+    border-radius: 34px 22px 30px 18px;
+    box-shadow:
+      0 24px 48px -28px rgb(0 17 53 / 0.38),
+      0 6px 16px -8px rgb(0 17 53 / 0.12);
+  }
+
+  .employer__clip {
+    border-radius: 31px 20px 27px 16px;
+  }
+
+  .employer__num {
+    inset-block-start: -1.25rem;
+    inset-inline-start: -0.9rem;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-width: 3px;
+    box-shadow: 4px 5px 0 var(--color-ink);
+    font-size: 1.6rem;
+  }
+
+  .employer__bubble {
+    --bub-line: 3px;
+  }
+
+  .employer__bubble-body {
+    font-size: clamp(0.85rem, 1.95cqw, 1.2rem);
+  }
+
+  .employer__bubble--1a {
+    --bx: 79%;
+    --by: 13%;
+    --bw: 30cqw;
+    --tail-inset: 0.6em;
+    --origin: 66% 19%;
+  }
+
+  .employer__bubble--1b {
+    --bx: 30%;
+    --by: 42%;
+    --bw: 27cqw;
+    --tail-inset: 1.4em;
+    --origin: 39% 51%;
+  }
+
+  .employer__bubble--2a {
+    --bx: 20.5%;
+    --by: 17.5%;
+    --bw: 37cqw;
+    --tail-inset: 1em;
+    --origin: 34% 37%;
+  }
+
+  .employer__bubble--3a {
+    --bx: 83.5%;
+    --by: 32%;
+    --bw: 29cqw;
+    --tail-inset: 0.7em;
+    --origin: 72% 44%;
+  }
+
+  /* On the right side the bubble speaks back toward the left, so its tail
+     moves to the lower-left corner and that corner softens to match. */
+  .employer__bubble--3a .employer__bubble-card {
+    border-radius: 1.1em 1.1em 1.1em 0.5em;
+  }
+
+  .employer__bubble--3a .employer__bubble-card::after {
+    left: var(--tail-inset, 0.7em);
+    right: auto;
+    border-right: 0;
+    border-left: var(--bub-line) solid var(--color-ink);
+    border-bottom: var(--bub-line) solid var(--color-ink);
+    transform: rotate(-45deg);
+  }
+
+  /* The intro balloon sits to the hero's right and breaks past the frame edge
+     (body clips horizontal overflow, so no scrollbar). Width and type keep the
+     long second line on one line so the balloon stays two lines, and its left
+     edge clears the hero's hair. Near the 1200px breakpoint the margin outside
+     the centered container shrinks, so the body anchors from the right at
+     ~16px inside the viewport and, below ~1300px, narrows and scales its type
+     just enough to keep its tail over the hero instead of the employer's
+     face. From 1558px up the original overhang applies. The tail mounts
+     on the left edge and points back at him. */
+  .employer__bubble--4a {
+    --by: 31.5%;
+    --bw: min(48.5cqw, calc(50vw - 18rem));
+    --origin: 78.5% 33%;
+  }
+
+  .employer__bubble--4a .employer__bubble-body {
+    left: auto;
+    right: max(-202px, calc(577px - 50vw));
+    transform: translate(0, -50%) rotate(var(--brot, 0deg));
+    font-size: clamp(0.68rem, calc(1.875vw - 10.8px), 0.85rem);
+  }
+
+  .employer__bubble--4a .employer__bubble-card::after {
+    left: calc(-0.5em - var(--bub-line));
+    right: auto;
+    border-right: 0;
+    border-top: var(--bub-line) solid var(--color-ink);
+    border-left: var(--bub-line) solid var(--color-ink);
+    transform: rotate(-45deg);
+  }
+
+  .employer__bubble--4b {
+    --bx: 31%;
+    --by: 26%;
+    --bw: 11cqw;
+    --brot: -1.6deg;
+    --tail-inset: 1.2em;
+    --origin: 33% 34%;
+  }
+
+  .employer__bubble--5a {
+    --bx: 17.5%;
+    --by: 33%;
+    --bw: 15cqw;
+    --brot: -1.8deg;
+    --origin: 26.5% 34.5%;
+  }
+
+  /* The explanation balloon sits in the open sky above the hero, clear of the
+     skeleton's helmet. The width keeps the longer first line on one line so
+     both lines stay two lines in fa and ar; the lower-left tail points down
+     at the hero's head. */
+  .employer__bubble--6a {
+    --bx: 31.4%;
+    --by: 23%;
+    --bw: 36cqw;
+    --tail-inset: 1.65em;
+    --origin: 18% 34%;
+  }
+
+  /* The Zzzz balloon stays above the sleeper's cap, right of the strip step 8
+     overlaps, with its tail tucked at the lower-left corner aimed at his
+     mouth. */
+  .employer__bubble--7a {
+    --bx: 84%;
+    --by: 22%;
+    --bw: 18cqw;
+    --origin: 78% 22%;
+  }
+
+  .employer__zzz {
+    font-size: 2.6em;
+  }
+
+  /* Narrator line on the empty floor at the lower-right corner, two lines
+     wide, clear of the sleeper, the bench and step 8's frame. */
+  .employer__bubble--7b {
+    --bx: 78%;
+    --by: 84.5%;
+    --bw: 39cqw;
+    --brot: -1.1deg;
+    --origin: 80% 90%;
+  }
+
+  /* Corner caption over the empty lower-left floor, two lines wide, clear of
+     the burst and the seated woman. */
+  .employer__bubble--8a {
+    --bx: 24.5%;
+    --by: 87%;
+    --bw: 45cqw;
+  }
+
+  /* Narrator caption in the open sky at the upper-left, above the thumb and
+     left of the blue controller, so the controller stays fully visible. */
+  .employer__bubble--9a {
+    --bx: 25%;
+    --by: 8.8%;
+    --bw: 48cqw;
+    --origin: 20% 12%;
+  }
+
+  /* The follow-up balloon keeps its upper-right sky spot; the single line
+     needs only a compact width at the desktop type size. */
+  .employer__bubble--10a {
+    --bw: 18cqw;
+  }
+
+  /* Narrator caption as a banner across the upper-right band of the plate,
+     over the blurred distant crowd rows and the foot of the skyline. Width and
+     type are sized together so the copy holds two lines in fa and ar; the
+     banner stays right of the hero's hair, above the front row's helmets and
+     just short of the number sticker on the plate's corner. */
+  .employer__bubble--11a {
+    --bx: 63.5%;
+    --by: 12.9%;
+    --bw: 60.5cqw;
+    --brot: 0.8deg;
+    --origin: 60% 24%;
+  }
+
+  .employer__bubble--11a .employer__bubble-body {
+    font-size: clamp(0.68rem, 1.87cqw, 1.2rem);
+  }
+
+  /* Narrator caption in the open lower-right corner of the rooftop deck, two
+     lines wide in fa and ar. The card keeps the narrator font size and widens
+     leftwards past the man's foot so the longer copy holds two lines while the
+     right edge and shadow still end inside the plate. */
+  .employer__bubble--12a {
+    --bx: 68.7%;
+    --by: 88.4%;
+    --bw: 59cqw;
+    --brot: 0.9deg;
+    --origin: 76% 84%;
+  }
+
+  .employer__bubble--12a .employer__bubble-body {
+    font-size: clamp(0.68rem, 1.83cqw, 1.2rem);
+  }
+
+  /* Narrator caption across the top of the plate, two lines wide at the
+     desktop narrator type in fa and ar; it sits right of centre so the
+     banner clears the crane's tip on its left and the number badge on its
+     right, over the top of the right window. */
+  .employer__bubble--13a {
+    --bx: 65.5%;
+    --by: 11.5%;
+    --bw: 50.5cqw;
+    --brot: 0.8deg;
+    --origin: 44% 16%;
+  }
+
+  .employer__bubble--13a .employer__bubble-body {
+    font-size: clamp(0.85rem, 1.95cqw, 1.2rem);
+  }
+
+  /* The closing line fills the open sky to the hero's right at mouth height
+     on the full-width plate, clear of his hair and the frame edge. Width and
+     type are sized together so the copy holds two lines in fa and ar; the
+     tail mounts sideways on the balloon's left edge and points straight back
+     at his mouth. */
+  .employer__bubble--14a {
+    --bx: 80%;
+    --by: 26.2%;
+    --bw: 38.5cqw;
+    --brot: 0.8deg;
+    --tail-top: 79.5%;
+    --origin: 60% 34%;
+  }
+
+  .employer__bubble--14a .employer__bubble-body {
+    font-size: 1.39cqw;
+  }
+
+  .employer__bubble--14a .employer__bubble-card::after {
+    top: var(--tail-top, 50%);
+    bottom: auto;
+    left: calc(-0.5em - var(--bub-line));
+    right: auto;
+    border-top: var(--bub-line) solid var(--color-ink);
+    border-left: var(--bub-line) solid var(--color-ink);
+    transform: rotate(-45deg);
+  }
+
+  .employer__bubble-cta {
+    height: 3.25rem;
+    margin-block-start: 0.625rem;
+    padding-inline: 1.5rem;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+  }
+}

@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Partners — a plain row of partner logos closing the museum page. The logo
+   files carry pre-tuned dimensions whose visual weights read as equal, so
+   every mark shares one scale factor instead of per-logo height boxes.
+   Logos sit at half their intrinsic size on desktop, with roomy gaps; mobile
+   wraps them 3 + 3 and scales down further on narrow screens.
+   ========================================================================== */
+
+.partners {
+  position: relative;
+  padding-block-end: var(--section-space);
+}
+
+.partners__inner {
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.partners__list {
+  --partners-gap: 1rem;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem var(--partners-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.partners__item {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: calc((100% - 2.25 * var(--partners-gap)) * var(--partner-w) / 860);
+}
+
+/* Intrinsic logo widths — tuned for optical parity */
+.partners__item:nth-child(1) {
+  --partner-w: 178;
+}
+
+.partners__item:nth-child(2) {
+  --partner-w: 140;
+}
+
+.partners__item:nth-child(3) {
+  --partner-w: 312;
+}
+
+.partners__item:nth-child(4) {
+  --partner-w: 296;
+}
+
+.partners__item:nth-child(5) {
+  --partner-w: 170;
+}
+
+.partners__item:nth-child(6) {
+  --partner-w: 300;
+}
+
+.partners__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1201px) {
+  .partners__inner {
+    max-width: var(--container);
+  }
+
+  .partners__list {
+    --partners-gap: 3.5rem;
+    flex-wrap: nowrap;
+    gap: var(--partners-gap);
+  }
+
+  .partners__item {
+    width: calc((100% - 5 * var(--partners-gap)) * var(--partner-w) / 1680);
+  }
+}

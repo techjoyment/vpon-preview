@@ -1,0 +1,510 @@
+/* ==========================================================================
+   Culture — values cards on a warm spotlight band (about page)
+   Three collector-style cards on a light amber spread: cream surfaces, inked
+   frames, accent paper slabs behind each card and a halftone + film plate.
+   ========================================================================== */
+
+.culture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3.75rem, 9vw, 4.75rem) var(--section-space);
+  background-color: var(--amber-50);
+  color: var(--color-ink);
+}
+
+/* Soft warm glow over the amber spread */
+.culture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 10% 0%, rgb(252 205 147 / 0.62), transparent 42%),
+    radial-gradient(ellipse 72% 62% at 50% 52%, rgb(255 255 255 / 0.72), transparent 72%),
+    radial-gradient(circle at 92% 100%, rgb(254 224 189 / 0.9), transparent 46%);
+  pointer-events: none;
+}
+
+/* Faint halftone screen over the spread */
+.culture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(circle, rgb(179 116 0 / 0.26) 1.1px, transparent 1.7px);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 88% at 50% 46%, #000 12%, transparent 80%);
+  mask-image: radial-gradient(ellipse 82% 88% at 50% 46%, #000 12%, transparent 80%);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.culture__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- Heading ------------------------------------------------------------- */
+
+.culture__head {
+  margin-block-end: 2.5rem;
+  text-align: center;
+}
+
+.culture__title {
+  font-size: clamp(1.5rem, 1.2rem + 1.15vw, 2rem);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+/* --- Grid & accent setup ------------------------------------------------- */
+
+.culture__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.85rem;
+  width: 100%;
+  max-width: 23.5rem;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.culture__item {
+  --accent: var(--amber-400);
+  --accent-strong: var(--amber-600);
+  --accent-soft: var(--amber-100);
+  --slab: var(--amber-400);
+  --card-rot: -1.25deg;
+  --slab-rot: 1.5deg;
+  --slab-x: 0.55rem;
+  --slab-y: 0.65rem;
+  --badge-rot: -7deg;
+  --badge-hover-rot: 4deg;
+  --card-radius: 25px 15px 22px 13px;
+  --clip-radius: 17px 10px 18px 11px;
+  --card-shift: 0px;
+  position: relative;
+  margin-block-start: var(--card-shift);
+}
+
+.culture__item--listening {
+  --accent: var(--red-400);
+  --accent-strong: var(--red-600);
+  --accent-soft: var(--red-100);
+  --slab: var(--red-400);
+  --card-rot: 1.15deg;
+  --slab-rot: -1.7deg;
+  --slab-x: 0.6rem;
+  --slab-y: 0.7rem;
+  --badge-rot: 6deg;
+  --badge-hover-rot: -5deg;
+  --card-radius: 15px 25px 13px 22px;
+  --clip-radius: 10px 18px 11px 17px;
+}
+
+.culture__item--innovation {
+  --accent: var(--blue-400);
+  --accent-strong: var(--blue-600);
+  --accent-soft: var(--blue-100);
+  --slab: var(--blue-400);
+  --card-rot: -0.9deg;
+  --slab-rot: 1.3deg;
+  --slab-x: 0.5rem;
+  --slab-y: 0.6rem;
+  --badge-rot: -5deg;
+  --badge-hover-rot: 5deg;
+  --card-radius: 22px 13px 25px 16px;
+  --clip-radius: 17px 11px 19px 12px;
+}
+
+/* Colored paper sheet tucked behind each card */
+.culture__slab {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--card-radius);
+  background-color: var(--slab);
+  transform: translate(var(--slab-x), var(--slab-y)) rotate(var(--slab-rot));
+  transition: transform 420ms var(--ease-spring);
+  pointer-events: none;
+}
+
+/* --- Card ---------------------------------------------------------------- */
+
+.culture__card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2.5px solid var(--color-ink);
+  border-radius: var(--card-radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1.1rem 2rem -1.4rem rgb(0 17 53 / 0.4);
+  transform: rotate(var(--card-rot));
+  transition:
+    transform 420ms var(--ease-spring),
+    box-shadow 420ms var(--ease-out);
+  will-change: transform;
+}
+
+.culture__plate {
+  position: relative;
+  margin: 0.65rem 0.65rem 0.2rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.culture__clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--clip-radius);
+  background-color: var(--blue-200);
+  box-shadow: 0.16rem 0.2rem 0 var(--color-ink);
+}
+
+.culture__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  user-select: none;
+  filter: saturate(1.02) contrast(1.01);
+  transition: filter var(--duration-normal) var(--ease-out);
+}
+
+/* --- Plate effects (film + pointer halftone) ----------------------------- */
+
+.culture__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(circle, rgb(0 17 53 / 0.24) 1.3px, transparent 1.9px);
+  background-size: 12px 12px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--dots-r1, 16rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 12rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 14rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 10rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  mask-image:
+    radial-gradient(circle var(--dots-r1, 16rem) at calc(var(--spot-x, 50%) + var(--dots-x1, 40px)) calc(var(--spot-y, 50%) + var(--dots-y1, -24px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r2, 12rem) at calc(var(--spot-x, 50%) + var(--dots-x2, -56px)) calc(var(--spot-y, 50%) + var(--dots-y2, 32px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r3, 14rem) at calc(var(--spot-lx, 50%) + var(--dots-x3, 22px)) calc(var(--spot-ly, 50%) + var(--dots-y3, 28px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%),
+    radial-gradient(circle var(--dots-r4, 10rem) at calc(var(--spot-lx, 50%) + var(--dots-x4, -36px)) calc(var(--spot-ly, 50%) + var(--dots-y4, -34px)), #000 0%, rgb(0 0 0 / 0.78) 42%, transparent 72%);
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.culture__film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.culture__film-grain,
+.culture__film-vignette,
+.culture__film-flicker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.culture__film-grain {
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+}
+
+.culture__film-vignette {
+  background: radial-gradient(ellipse 115% 95% at 50% 46%, transparent 50%, rgb(0 17 53 / 0.2) 100%);
+}
+
+.culture__film-flicker {
+  background: radial-gradient(ellipse at 50% 42%, rgb(255 246 228 / 0.85) 0%, rgb(255 246 228 / 0.45) 55%, rgb(255 246 228 / 0) 100%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: culture-film-flicker 11s linear infinite;
+}
+
+.culture__item--appreciation .culture__film-flicker {
+  animation-delay: -2.6s;
+}
+
+.culture__item--listening .culture__film-flicker {
+  animation-delay: -6.4s;
+}
+
+.culture__item--innovation .culture__film-flicker {
+  animation-delay: -9.1s;
+}
+
+@keyframes culture-film-flicker {
+  0%,
+  11%,
+  15%,
+  45%,
+  50%,
+  76%,
+  81%,
+  100% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.05;
+  }
+
+  13% {
+    opacity: 0.014;
+  }
+
+  14% {
+    opacity: 0.042;
+  }
+
+  47% {
+    opacity: 0.028;
+  }
+
+  78% {
+    opacity: 0.047;
+  }
+
+  79.5% {
+    opacity: 0.014;
+  }
+
+  80.5% {
+    opacity: 0.034;
+  }
+}
+
+/* --- Sticker ------------------------------------------------------------- */
+
+.culture__sticker {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 1.05rem;
+  inset-inline-start: 1.05rem;
+  display: grid;
+  place-items: center;
+  width: 3.05rem;
+  height: 3.05rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%;
+  background-color: var(--accent);
+  box-shadow: 0.16rem 0.2rem 0 var(--color-ink);
+  color: var(--color-ink);
+  transform: rotate(var(--badge-rot));
+  transition:
+    transform 420ms var(--ease-spring),
+    box-shadow 420ms var(--ease-spring);
+  pointer-events: none;
+}
+
+.culture__item--appreciation .culture__sticker {
+  inset-inline-start: auto;
+  inset-inline-end: 1.05rem;
+}
+
+.culture__sticker .icon {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+/* --- Copy ---------------------------------------------------------------- */
+
+.culture__body {
+  position: relative;
+  flex: 1;
+  padding: 0.9rem 1.15rem 1.35rem;
+}
+
+.culture__body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0) 6%, var(--accent-soft) 100%);
+  opacity: 0.6;
+  transition: opacity 420ms var(--ease-out);
+  pointer-events: none;
+}
+
+.culture__body::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 0;
+  width: 58%;
+  background-image: radial-gradient(circle, var(--accent-strong) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 100%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 100% 100% at 100% 100%, #000 0%, transparent 72%);
+  opacity: 0.16;
+  transition: opacity 420ms var(--ease-out);
+  pointer-events: none;
+}
+
+.culture__card-title {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: var(--weight-extrabold);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.culture__card-title::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: -0.08rem;
+  bottom: 0.1rem;
+  width: 1.9rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background-color: var(--accent);
+  transition: width 420ms var(--ease-spring);
+}
+
+.culture__desc {
+  position: relative;
+  z-index: 1;
+  min-height: 3.5em;
+  margin-block-start: 0.35rem;
+  color: var(--color-text-soft);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.75;
+}
+
+/* --- Hover & pointer effects --------------------------------------------- */
+
+.culture__card.is-hovered .culture__dots {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .culture__card:hover,
+  .culture__card.is-hovered {
+    box-shadow: 0 1.8rem 2.7rem -1.4rem rgb(0 17 53 / 0.45);
+    transform: translateY(-0.55rem) rotate(0deg) scale(1.015);
+  }
+
+  .culture__card:hover + .culture__slab,
+  .culture__card.is-hovered + .culture__slab {
+    transform: translate(calc(var(--slab-x) + 0.32rem), calc(var(--slab-y) + 0.26rem)) rotate(calc(var(--slab-rot) * 1.8));
+  }
+
+  .culture__card:hover .culture__sticker,
+  .culture__card.is-hovered .culture__sticker {
+    box-shadow: 0.22rem 0.28rem 0 var(--color-ink);
+    transform: rotate(var(--badge-hover-rot)) scale(1.09);
+  }
+
+  .culture__card:hover .culture__body::before,
+  .culture__card.is-hovered .culture__body::before {
+    opacity: 1;
+  }
+
+  .culture__card:hover .culture__body::after,
+  .culture__card.is-hovered .culture__body::after {
+    opacity: 0.3;
+  }
+
+  .culture__card:hover .culture__card-title::after,
+  .culture__card.is-hovered .culture__card-title::after {
+    width: 100%;
+  }
+
+  .culture__card:hover .culture__dots,
+  .culture__card.is-hovered .culture__dots {
+    opacity: 1;
+  }
+
+  .culture__card:hover .culture__img,
+  .culture__card.is-hovered .culture__img {
+    filter: saturate(1.08) contrast(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .culture__film-grain,
+  .culture__film-flicker {
+    display: none;
+  }
+}
+
+/* --- Desktop tier (>1200px) ---------------------------------------------- */
+
+@media (min-width: 1201px) {
+  .culture {
+    padding-block-start: 4.75rem;
+  }
+
+  .culture__head {
+    margin-block-end: 3.35rem;
+  }
+
+  .culture__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 2.15rem;
+    max-width: none;
+  }
+
+  .culture__item--appreciation {
+    --card-shift: 0.3rem;
+  }
+
+  .culture__item--listening {
+    --card-shift: 2.35rem;
+  }
+
+  .culture__item--innovation {
+    --card-shift: 0.85rem;
+  }
+
+  .culture__plate {
+    margin: 0.7rem 0.7rem 0.2rem;
+  }
+
+  .culture__sticker {
+    inset-block-start: 1.2rem;
+    inset-inline-start: 1.2rem;
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .culture__item--appreciation .culture__sticker {
+    inset-inline-end: 1.2rem;
+  }
+
+  .culture__body {
+    padding: 1rem 1.3rem 1.45rem;
+  }
+
+  .culture__card-title {
+    font-size: 1.6rem;
+  }
+
+  .culture__desc {
+    font-size: 0.96rem;
+  }
+}

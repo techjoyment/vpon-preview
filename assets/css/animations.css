@@ -1,0 +1,114 @@
+/* ==========================================================================
+   VPON — Motion foundation
+   1) Scroll-reveal states: elements opt in with data-reveal (see reveal.js).
+      Hidden states only apply under html.js and are neutralised for
+      prefers-reduced-motion, so content never disappears without JS.
+   2) A small set of reusable keyframes + helper classes.
+   ========================================================================== */
+
+:root {
+  --reveal-distance: 1.75rem;
+  --reveal-duration: var(--duration-reveal);
+}
+
+/* --- Scroll reveal ------------------------------------------------------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, var(--reveal-distance)), 0) scale(var(--reveal-scale, 1));
+  transition:
+    opacity var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+/* Variants: data-reveal="up" (default) | "fade" | "zoom" */
+.js [data-reveal="fade"] {
+  --reveal-y: 0;
+}
+
+.js [data-reveal="zoom"] {
+  --reveal-y: 0;
+  --reveal-scale: 0.94;
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* --- Keyframes ----------------------------------------------------------- */
+
+@keyframes vpon-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vpon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes vpon-pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes vpon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Helper classes ------------------------------------------------------ */
+
+.anim-fade-in {
+  animation: vpon-fade-in var(--duration-slow) var(--ease-out) both;
+}
+
+.anim-float {
+  animation: vpon-float 6s var(--ease-in-out) infinite;
+}
+
+.anim-pulse-soft {
+  animation: vpon-pulse-soft 2.4s var(--ease-in-out) infinite;
+}
+
+.anim-spin-slow {
+  animation: vpon-spin 16s linear infinite;
+}
+
+/* --- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

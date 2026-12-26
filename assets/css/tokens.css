@@ -1,0 +1,240 @@
+/* ==========================================================================
+   VPON — Design Tokens
+   Single source of truth for color, type, spacing, radius, shadow, motion
+   and layout. Light mode only. Logical properties everywhere (RTL-first).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     Brand palette
+     Four anchors expanded into 50–950 scales (generated in OKLCH):
+       blue-500  #3C6AB3  primary
+       amber-500 #F6A62C  accent
+       red-500   #E94B58  coral
+       gray-500  #868F9C  neutral
+     ------------------------------------------------------------------------ */
+
+  /* Blue — primary */
+  --blue-50: #F0F4FA;
+  --blue-100: #DCE5F3;
+  --blue-200: #B6C9E5;
+  --blue-300: #8BA8D5;
+  --blue-400: #6086C3;
+  --blue-500: #3C6AB3;
+  --blue-600: #2B569A;
+  --blue-700: #1D437F;
+  --blue-800: #0F3164;
+  --blue-900: #041F4B;
+  --blue-950: #001135;
+
+  /* Amber — accent */
+  --amber-50: #FFF9F1;
+  --amber-100: #FFF1E0;
+  --amber-200: #FEE0BD;
+  --amber-300: #FCCD93;
+  --amber-400: #F9B863;
+  --amber-500: #F6A62C;
+  --amber-600: #D68C09;
+  --amber-700: #B37400;
+  --amber-800: #8C5A00;
+  --amber-900: #674100;
+  --amber-950: #412700;
+
+  /* Red — coral */
+  --red-50: #FFF3F2;
+  --red-100: #FFE3E2;
+  --red-200: #FFC2C1;
+  --red-300: #FA9D9C;
+  --red-400: #F27377;
+  --red-500: #E94B58;
+  --red-600: #CD3948;
+  --red-700: #AC2435;
+  --red-800: #8A1125;
+  --red-900: #690116;
+  --red-950: #46000B;
+
+  /* Gray — neutral (cool, blue-tinted) */
+  --gray-0: #FFFFFF;
+  --gray-50: #F7F8F9;
+  --gray-100: #EFF0F2;
+  --gray-200: #DBDDE1;
+  --gray-300: #BCC1C9;
+  --gray-400: #9FA7B1;
+  --gray-500: #868F9C;
+  --gray-600: #6B7480;
+  --gray-700: #515963;
+  --gray-800: #393F48;
+  --gray-900: #23282F;
+  --gray-950: #12161C;
+
+  /* ------------------------------------------------------------------------
+     Semantic colors (always reference these in components, not raw scales)
+     ------------------------------------------------------------------------ */
+
+  /* Surfaces */
+  --color-bg: var(--gray-0);
+  --color-bg-soft: var(--gray-50);
+  --color-bg-tint: var(--blue-50);
+  --color-surface: var(--gray-0);
+  --color-surface-soft: var(--gray-100);
+  --color-overlay: rgb(18 22 28 / 0.55);
+
+  /* Text */
+  --color-text: var(--gray-950);
+  --color-text-soft: var(--gray-700);
+  --color-text-muted: var(--gray-600);
+  --color-text-faint: var(--gray-400);
+  --color-text-inverse: var(--gray-0);
+  --color-text-on-accent: var(--gray-950);
+
+  /* Lines */
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-divider: var(--gray-100);
+  /* Comic ink — panel borders, caption frames, hard offset shadows */
+  --color-ink: var(--blue-950);
+
+  /* Primary (blue) */
+  --color-primary: var(--blue-500);
+  --color-primary-hover: var(--blue-600);
+  --color-primary-active: var(--blue-700);
+  --color-primary-soft: var(--blue-50);
+  --color-primary-tint: var(--blue-100);
+  --color-primary-ink: var(--blue-700);
+
+  /* Accent (amber) */
+  --color-accent: var(--amber-500);
+  --color-accent-hover: var(--amber-400);
+  --color-accent-strong: var(--amber-600);
+  --color-accent-soft: var(--amber-100);
+  --color-accent-tint: var(--amber-50);
+  --color-accent-ink: var(--amber-800);
+
+  /* Coral (red) */
+  --color-coral: var(--red-500);
+  --color-coral-hover: var(--red-600);
+  --color-coral-strong: var(--red-600);
+  --color-coral-soft: var(--red-100);
+  --color-coral-tint: var(--red-50);
+  --color-coral-ink: var(--red-700);
+
+  /* Focus & selection */
+  --color-focus: var(--blue-500);
+  --color-selection-bg: var(--amber-300);
+  --color-selection-text: var(--gray-950);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(225deg, var(--amber-500) 0%, var(--red-500) 100%);
+  --gradient-brand-soft: linear-gradient(225deg, var(--amber-100) 0%, var(--red-100) 100%);
+  --gradient-primary: linear-gradient(225deg, var(--blue-400) 0%, var(--blue-600) 100%);
+  --gradient-sky: linear-gradient(180deg, var(--blue-50) 0%, var(--gray-0) 100%);
+
+  /* ------------------------------------------------------------------------
+     Typography
+     Pelak covers both Persian and Arabic (and Latin) — one family for fa/ar.
+     Never apply letter-spacing to Arabic-script text.
+     ------------------------------------------------------------------------ */
+  --font-sans: "Pelak", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  --weight-thin: 100;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.18rem + 0.3vw, 1.375rem);
+  --text-2xl: clamp(1.5rem, 1.32rem + 0.75vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.55rem + 1.3vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+  --text-5xl: clamp(2.75rem, 1.95rem + 3.2vw, 4.25rem);
+  --text-display: clamp(3rem, 1.9rem + 4.6vw, 5.75rem);
+
+  --leading-none: 1;
+  --leading-tight: 1.35;
+  --leading-snug: 1.55;
+  --leading-normal: 1.75;
+  --leading-relaxed: 1.9;
+
+  /* ------------------------------------------------------------------------
+     Spacing, radius & layout
+     4px base grid. Only two responsive tiers — custom properties cannot be
+     used inside media queries, so use these literals:
+       Mobile  — 1200px and below: @media (max-width: 1200px)
+       Desktop — above 1200px:     @media (min-width: 1201px)
+     Mobile-first: base styles target mobile, desktop overrides go behind
+     min-width: 1201px. --container (75rem = 1200px) matches the breakpoint.
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-pill: 999px;
+
+  --container-narrow: 45rem;
+  --container: 75rem;
+  --container-wide: 86rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-height: 4.5rem;
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+
+  /* ------------------------------------------------------------------------
+     Shadows (soft, navy-tinted — light surfaces only)
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgb(18 22 28 / 0.05);
+  --shadow-sm: 0 2px 8px -2px rgb(18 22 28 / 0.08);
+  --shadow-md: 0 2px 4px rgb(18 22 28 / 0.04), 0 6px 16px -4px rgb(18 22 28 / 0.08);
+  --shadow-lg: 0 4px 12px -4px rgb(18 22 28 / 0.06), 0 16px 40px -12px rgb(18 22 28 / 0.14);
+  --shadow-xl: 0 8px 20px -8px rgb(18 22 28 / 0.08), 0 32px 64px -16px rgb(18 22 28 / 0.18);
+  --shadow-primary: 0 12px 32px -8px rgb(60 106 179 / 0.45);
+  --shadow-accent: 0 12px 32px -8px rgb(246 166 44 / 0.45);
+  --shadow-coral: 0 12px 32px -8px rgb(233 75 88 / 0.42);
+
+  /* ------------------------------------------------------------------------
+     Motion
+     ------------------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
+  --duration-reveal: 900ms;
+  --duration-slower: 1200ms;
+
+  /* ------------------------------------------------------------------------
+     Z-index layers
+     ------------------------------------------------------------------------ */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}

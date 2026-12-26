@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Project slider — an inked media window (video or photo) with arrow paging,
+   cursor-drag / touch-swipe navigation, and VPON's avatar speaking from the
+   bottom-left, bottom-right, or bottom-center. Repeats once per project.
+   ========================================================================== */
+
+.projects {
+  position: relative;
+  padding-block-end: var(--section-space);
+}
+
+.projects__inner {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+.project-slider {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+/* Slight tilt on the media block only; voice and controls stay level */
+.project-slider__mount {
+  transform: rotate(var(--slider-rot, -0.6deg));
+}
+
+.project-slider:nth-child(even) .project-slider__mount {
+  --slider-rot: 0.6deg;
+}
+
+/* --- Media frame --------------------------------------------------------- */
+
+.project-slider__frame {
+  position: relative;
+  overflow: hidden;
+  padding: 2px 1.5px 3px 2px;
+  border-radius: 24px 16px 22px 14px;
+  background-color: var(--color-ink);
+  box-shadow:
+    0 14px 28px -18px rgb(0 17 53 / 0.35),
+    0 2px 6px -3px rgb(0 17 53 / 0.1);
+}
+
+.project-slider__stage {
+  position: relative;
+}
+
+.project-slider__clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px 14px 20px 12px;
+  background-color: var(--blue-950);
+}
+
+.project-slider__swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.project-slider__slide {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--blue-950);
+}
+
+.project-slider__media {
+  position: absolute;
+  inset: 0;
+}
+
+.project-slider__img,
+.project-slider__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-slider__img {
+  object-position: 50% 30%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.project-slider__video {
+  background-color: var(--gray-950);
+}
+
+/* Playback stays inline: drop the native fullscreen affordance */
+.project-slider__video::-webkit-media-controls-fullscreen-button {
+  display: none;
+}
+
+/* --- Play sticker -------------------------------------------------------- */
+
+.project-slider__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 50%;
+  background-color: var(--amber-400);
+  box-shadow: 0.22rem 0.28rem 0 var(--color-ink);
+  color: var(--color-ink);
+  transform: translate(-50%, -50%) rotate(-3deg);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    visibility 0s linear 0s,
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.project-slider__play .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-inline-start: 0.2rem;
+}
+
+.project-slider__play:hover {
+  background-color: var(--amber-300);
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.06);
+}
+
+.project-slider__play:active {
+  box-shadow: 0.08rem 0.1rem 0 var(--color-ink);
+  transform: translate(-46%, -46%) rotate(0deg);
+}
+
+.project-slider__slide.is-playing .project-slider__play {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* --- Foot: avatar & bubble + controls ------------------------------------ */
+
+.project-slider__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-block-start: -0.5rem;
+}
+
+.project-slider__voice {
+  display: flex;
+  flex-direction: row-reverse;
+  align-self: flex-end;
+  align-items: flex-start;
+  gap: 0.7rem;
+  max-width: 26rem;
+}
+
+.project-slider__avatar {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--amber-300);
+  box-shadow: 2px 3px 0 var(--color-ink);
+  transform: rotate(-4deg);
+}
+
+.project-slider__bubble {
+  --bubble-fill: var(--amber-50);
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0.58rem 0.85rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 1.05rem 1.05rem 1.05rem 0.35rem;
+  background-color: var(--bubble-fill);
+  box-shadow: 0.2rem 0.26rem 0 var(--color-ink);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.55;
+  transform: rotate(-1deg);
+}
+
+.project-slider__bubble::after {
+  content: "";
+  position: absolute;
+  left: calc(-0.45em - 2px);
+  top: 45%;
+  width: 0.8em;
+  height: 0.8em;
+  border-left: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  background-color: var(--bubble-fill);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.project-slider__bubble-line {
+  margin: 0;
+}
+
+/* --- Pose: avatar on the right (gaze to the left) ------------------------ */
+
+.project-slider--pose-right .project-slider__voice {
+  flex-direction: row;
+  align-self: flex-start;
+}
+
+.project-slider--pose-right .project-slider__bubble {
+  border-radius: 1.05rem 1.05rem 0.35rem 1.05rem;
+}
+
+.project-slider--pose-right .project-slider__bubble::after {
+  left: auto;
+  right: calc(-0.45em - 2px);
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+/* --- Pose: avatar centered on the bottom edge (front gaze) --------------- */
+
+.project-slider--pose-center .project-slider__foot {
+  display: block;
+  margin-block-start: 0;
+}
+
+.project-slider--pose-center .project-slider__voice {
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.project-slider--pose-center .project-slider__avatar {
+  margin-block-start: -1.8rem;
+}
+
+.project-slider--pose-center .project-slider__bubble {
+  border-radius: 1.05rem;
+  max-width: 100%;
+}
+
+.project-slider--pose-center .project-slider__bubble::after {
+  left: 50%;
+  top: calc(-0.45em - 2px);
+  transform: translateX(-50%) rotate(135deg);
+}
+
+.project-slider--pose-center .project-slider__controls {
+  position: absolute;
+  top: -0.1rem;
+  right: 0;
+  margin-block-start: 0;
+}
+
+/* --- Controls ------------------------------------------------------------ */
+
+.project-slider__controls {
+  display: flex;
+  align-items: center;
+}
+
+.project-slider__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project-slider__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: 0.14rem 0.18rem 0 var(--color-ink);
+  color: var(--color-ink);
+  line-height: 1;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.project-slider__arrow .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.project-slider__arrow:hover:not(:disabled) {
+  background-color: var(--amber-100);
+  box-shadow: 0.2rem 0.24rem 0 var(--color-ink);
+  transform: translate(-0.05rem, -0.05rem);
+}
+
+.project-slider__arrow:active:not(:disabled) {
+  box-shadow: 0.04rem 0.06rem 0 var(--color-ink);
+  transform: translate(0.08rem, 0.1rem);
+}
+
+.project-slider__arrow:disabled {
+  opacity: 0.35;
+  box-shadow: none;
+}
+
+/* --- Desktop tier (>1200px) ---------------------------------------------- */
+
+@media (min-width: 1201px) {
+  .projects__list {
+    gap: 6rem;
+  }
+
+  .project-slider__frame {
+    padding: 2.5px 2px 3.5px 2.5px;
+    border-radius: 32px 20px 28px 16px;
+    box-shadow:
+      0 24px 48px -28px rgb(0 17 53 / 0.38),
+      0 5px 14px -7px rgb(0 17 53 / 0.12);
+  }
+
+  .project-slider__clip {
+    border-radius: 29px 18px 25px 14px;
+  }
+
+  .project-slider__play {
+    width: 5.25rem;
+    height: 5.25rem;
+    border-width: 3px;
+    box-shadow: 0.28rem 0.34rem 0 var(--color-ink);
+  }
+
+  .project-slider__play .icon {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .project-slider__foot {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-block-start: -0.75rem;
+  }
+
+  .project-slider__voice {
+    gap: 1rem;
+    max-width: 32rem;
+  }
+
+  .project-slider__avatar {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-width: 3px;
+    box-shadow: 3px 4px 0 var(--color-ink);
+  }
+
+  .project-slider__bubble {
+    padding: 0.68rem 1rem;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.45rem;
+    font-size: 0.8125rem;
+  }
+
+  .project-slider__arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .project-slider__controls {
+    margin-block-start: 1.25rem;
+  }
+
+  .project-slider--pose-right .project-slider__foot {
+    flex-direction: row;
+  }
+
+  .project-slider--pose-right .project-slider__bubble {
+    border-radius: 1.25rem 1.25rem 0.45rem 1.25rem;
+  }
+
+  .project-slider--pose-center .project-slider__voice {
+    gap: 1.35rem;
+    max-width: 32rem;
+  }
+
+  .project-slider--pose-center .project-slider__avatar {
+    margin-block-start: -2.25rem;
+  }
+
+  .project-slider--pose-center .project-slider__bubble {
+    max-width: 24rem;
+    border-radius: 1.25rem;
+  }
+
+  .project-slider--pose-center .project-slider__controls {
+    top: 0.5rem;
+  }
+}
