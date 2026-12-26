@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.aboutTitle">ویپان | درباره ما</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/logo-sign.svg">
+
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=33">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var stored = localStorage.getItem("vpon:locale");
+        var wanted = new URLSearchParams(location.search).get("lang") || stored;
+        if (wanted && wanted.toLowerCase().split("-")[0] !== root.lang.toLowerCase().split("-")[0]) {
+          root.classList.add("i18n-loading");
+          setTimeout(function () { root.classList.remove("i18n-loading"); }, 1500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="has-cta-bar">
+  <header class="site-header">
+    <div class="site-header__scrim" aria-hidden="true"></div>
+
+    <div class="site-header__inner">
+      <div class="site-header__bar">
+        <a class="site-header__brand" href="index.html">
+          <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+        </a>
+
+        <nav class="site-nav" aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="site-nav__list" role="list">
+            <li>
+              <a class="site-nav__link" href="index.html" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-nav__link is-active" href="about.html" aria-current="page" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="lang-switch" type="button" data-lang-switch aria-label="تغییر زبان به عربی" title="تغییر زبان به عربی" data-i18n-attr="aria-label:langSwitch.label,title:langSwitch.label">
+            <span class="lang-switch__label lang-switch__label--fa" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.fa">فارسی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.faShort">FA</span>
+            </span>
+            <span class="lang-switch__lever-wrap" aria-hidden="true">
+              <span class="lang-switch__socket"></span>
+              <span class="lang-switch__lever"></span>
+            </span>
+            <span class="lang-switch__label lang-switch__label--ar" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.ar">عربی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.arShort">AR</span>
+            </span>
+          </button>
+
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="منو" data-i18n-attr="aria-label:nav.menu">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </button>
+
+          <a class="btn btn--primary site-header__cta" href="request.html">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </div>
+
+        <svg class="site-header__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.8 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+        </svg>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" inert>
+        <nav aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="mobile-menu__list" role="list">
+            <li>
+              <a class="mobile-menu__link" href="index.html">
+                <span data-i18n="nav.home">آشنایی با ویپان</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="portfolio.html">
+                <span data-i18n="nav.portfolio">شرکا و نمونه‌کارها</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link is-active" href="about.html" aria-current="page">
+                <span data-i18n="nav.about">درباره ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="contact.html">
+                <span data-i18n="nav.contact">ارتباط با ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--museum hero--about" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__panel" data-reveal="zoom">
+          <div class="hero__frame">
+            <div class="hero__clip">
+              <div class="hero__parallax">
+                <img
+                  class="hero__img"
+                  src="assets/images/about.webp"
+                  width="1792"
+                  height="1024"
+                  fetchpriority="high"
+                  decoding="async"
+                  alt="گروهی از مینی‌فیگورهای لگو با لباس کار و کلاه ایمنی در محوطه کارگاهی حروف VPON را تشکیل داده‌اند"
+                  data-i18n-attr="alt:about.alt"
+                >
+              </div>
+              <span class="hero__film" data-film aria-hidden="true">
+                <canvas class="hero__film-grain"></canvas>
+                <span class="hero__film-vignette"></span>
+                <span class="hero__film-flicker"></span>
+              </span>
+              <span class="hero__dots" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__caption" data-reveal data-reveal-delay="120">
+          <div class="hero__box">
+            <h1 class="hero__title" id="hero-title" data-i18n="about.title">قهرمانی جمعی</h1>
+            <p class="hero__desc" data-i18n="about.description">ویپان یه شبکه‌ست؛ شبکه‌ای از افراد متخصص و متعهد که با کمک هم تلاش می‌کنن استانداردهای خدمات و عملیات میدانی رو توی کشور ارتقا بدن.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="آمار ویپان" data-i18n-attr="aria-label:about.stats.ariaLabel">
+      <div class="stats__inner">
+        <ul class="stats__list" role="list">
+          <li class="stats__item" data-reveal>
+            <strong class="stats__value" dir="ltr" data-i18n="about.stats.teamValue">+۳۰۰۰</strong>
+            <span class="stats__label" data-i18n="about.stats.teamLabel">نیرو</span>
+          </li>
+          <li class="stats__item" data-reveal>
+            <strong class="stats__value" dir="ltr" data-i18n="about.stats.experienceValue">+۱۵</strong>
+            <span class="stats__label" data-i18n="about.stats.experienceLabel">سال تجربه</span>
+          </li>
+          <li class="stats__item" data-reveal>
+            <strong class="stats__value" dir="ltr" data-i18n="about.stats.citiesValue">۴</strong>
+            <span class="stats__label" data-i18n="about.stats.citiesLabel">شهر تحت پوشش</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="culture" id="culture" aria-labelledby="culture-title">
+      <div class="culture__inner">
+        <header class="culture__head" data-reveal>
+          <h2 class="culture__title" id="culture-title">
+            <span data-i18n="about.culture.titleLead">فرهنگ</span>
+            <span data-i18n="about.culture.titleAccent">سازمانی</span>
+          </h2>
+        </header>
+
+        <ul class="culture__grid" role="list">
+          <li class="culture__item culture__item--appreciation" data-reveal="zoom">
+            <article class="culture__card culture__card--appreciation" data-panel-fx aria-labelledby="value-appreciation-title">
+              <div class="culture__plate" data-fx-tilt>
+                <div class="culture__clip" data-fx-clip>
+                  <img
+                    class="culture__img"
+                    data-fx-drift
+                    src="assets/images/appreciation.webp"
+                    width="500"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان با شنل قرمز مدال افتخار را به گردن نیروی کار با کلاه ایمنی زرد می‌آویزد"
+                    data-i18n-attr="alt:about.culture.appreciationAlt"
+                  >
+                  <span class="culture__film" data-film aria-hidden="true">
+                    <canvas class="culture__film-grain"></canvas>
+                    <span class="culture__film-vignette"></span>
+                    <span class="culture__film-flicker"></span>
+                  </span>
+                  <span class="culture__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <span class="culture__sticker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-star"></use>
+                </svg>
+              </span>
+
+              <div class="culture__body">
+                <h3 class="culture__card-title" id="value-appreciation-title" data-i18n="about.culture.appreciationTitle">قدردانی</h3>
+                <p class="culture__desc" data-i18n="about.culture.appreciationDesc">دیدن و ارزشمند شمردن زحمات</p>
+              </div>
+            </article>
+            <span class="culture__slab" aria-hidden="true"></span>
+          </li>
+
+          <li class="culture__item culture__item--listening" data-reveal="zoom">
+            <article class="culture__card culture__card--listening" data-panel-fx aria-labelledby="value-listening-title">
+              <div class="culture__plate" data-fx-tilt>
+                <div class="culture__clip" data-fx-clip>
+                  <img
+                    class="culture__img"
+                    data-fx-drift
+                    src="assets/images/listening.webp"
+                    width="500"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان با کلاه ایمنی زرد در میان گروهی از نیروها نشسته و به صحبت آن‌ها گوش می‌دهد"
+                    data-i18n-attr="alt:about.culture.listeningAlt"
+                  >
+                  <span class="culture__film" data-film aria-hidden="true">
+                    <canvas class="culture__film-grain"></canvas>
+                    <span class="culture__film-vignette"></span>
+                    <span class="culture__film-flicker"></span>
+                  </span>
+                  <span class="culture__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <span class="culture__sticker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-lightbulb"></use>
+                </svg>
+              </span>
+
+              <div class="culture__body">
+                <h3 class="culture__card-title" id="value-listening-title" data-i18n="about.culture.listeningTitle">شنیدن</h3>
+                <p class="culture__desc" data-i18n="about.culture.listeningDesc">گوش شنوا برای ایده‌ها و دغدغه‌های نیروها</p>
+              </div>
+            </article>
+            <span class="culture__slab" aria-hidden="true"></span>
+          </li>
+
+          <li class="culture__item culture__item--innovation" data-reveal="zoom">
+            <article class="culture__card culture__card--innovation" data-panel-fx aria-labelledby="value-innovation-title">
+              <div class="culture__plate" data-fx-tilt>
+                <div class="culture__clip" data-fx-clip>
+                  <img
+                    class="culture__img"
+                    data-fx-drift
+                    src="assets/images/innovation.webp"
+                    width="500"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان کلاه ایمنی پیشرفته با نمایشگر آبی را روی سر نیروی جوان می‌گذارد و کلاه قدیمی روی زمین مانده است"
+                    data-i18n-attr="alt:about.culture.innovationAlt"
+                  >
+                  <span class="culture__film" data-film aria-hidden="true">
+                    <canvas class="culture__film-grain"></canvas>
+                    <span class="culture__film-vignette"></span>
+                    <span class="culture__film-flicker"></span>
+                  </span>
+                  <span class="culture__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <span class="culture__sticker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-sparkle"></use>
+                </svg>
+              </span>
+
+              <div class="culture__body">
+                <h3 class="culture__card-title" id="value-innovation-title" data-i18n="about.culture.innovationTitle">نوآوری</h3>
+                <p class="culture__desc" data-i18n="about.culture.innovationDesc">بهره‌برداری از تکنولوژی و ایده‌های نو</p>
+              </div>
+            </article>
+            <span class="culture__slab" aria-hidden="true"></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mission" id="mission" aria-labelledby="mission-title">
+      <div class="mission__inner">
+        <header class="mission__head" data-reveal>
+          <h2 class="mission__title" id="mission-title">
+            <span class="mission__title-lead" data-i18n="about.mission.titleLead">مأموریت</span>
+            <span data-i18n="about.mission.titleBrand">ویپان</span>
+          </h2>
+        </header>
+
+        <div class="mission__grid">
+          <div class="mission__copy" data-reveal>
+            <div class="mission__note">
+              <p class="mission__lead" data-i18n="about.mission.problem">مدیریت عملیات میدانی یه نیاز همیشگی، ولی یه پدیده نوظهور توی کشور ماست.</p>
+              <p class="mission__statement" data-i18n="about.mission.highlight">توی ویپان، مأموریت خودمون رو تحول و ارتقای استانداردها و کیفیت خدمات و عملیات میدانی تعریف کردیم.</p>
+              <p class="mission__text" data-i18n="about.mission.support">طوری که با تکیه بر یه بستر نوآورانه و دیجیتال، بشه این استانداردها رو در مقیاس بزرگ پیاده کرد.</p>
+            </div>
+          </div>
+
+          <div class="mission__media" data-reveal="zoom">
+            <div class="mission__frame" data-panel-fx>
+              <div class="mission__stage" data-fx-tilt>
+                <div class="mission__clip" data-fx-clip>
+                  <img
+                    class="mission__img"
+                    data-fx-drift
+                    src="assets/images/mission.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان با شنل قرمز بر فراز شهر پرواز می‌کند و با چوب جادویی نورانی، نیروی میدانی با گوشی هوشمند و همکارانش را به تحول دیجیتال متصل می‌کند"
+                    data-i18n-attr="alt:about.mission.alt"
+                  >
+                  <span class="mission__film" data-film aria-hidden="true">
+                    <canvas class="mission__film-grain"></canvas>
+                    <span class="mission__film-vignette"></span>
+                    <span class="mission__film-flicker"></span>
+                  </span>
+                  <span class="mission__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <span class="mission__sticker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-sun"></use>
+                </svg>
+              </span>
+            </div>
+            <span class="mission__slab" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="team__inner">
+        <header class="team__head" data-reveal>
+          <h2 class="team__title" id="team-title">
+            <span data-i18n="about.team.titleLead">تیم</span>
+            <span class="team__title-brand" data-i18n="about.team.titleBrand">مدیریتی</span>
+          </h2>
+        </header>
+
+        <ul class="team__grid" role="list">
+          <li class="team__item team__item--ceo" data-reveal="zoom">
+            <article class="team__card" data-panel-fx aria-labelledby="team-shiva-name">
+              <span class="team__band" aria-hidden="true">
+                <img class="team__screw" src="assets/images/screw.webp" width="404" height="400" alt="" decoding="async">
+              </span>
+              <div class="team__plate" data-fx-tilt>
+                <div class="team__clip" data-fx-clip>
+                  <img
+                    class="team__img"
+                    data-fx-drift
+                    src="assets/images/shiva.webp"
+                    width="500"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                    alt="پرتره مینی‌فیگور لگویی شیوا ناصری نوشنق با روسری مشکی و کت آبی"
+                    data-i18n-attr="alt:about.team.shivaAlt"
+                  >
+                  <span class="team__film" data-film aria-hidden="true">
+                    <canvas class="team__film-grain"></canvas>
+                    <span class="team__film-vignette"></span>
+                    <span class="team__film-flicker"></span>
+                  </span>
+                  <span class="team__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="team__body">
+                <h3 class="team__name" id="team-shiva-name" data-i18n="about.team.shivaName">شیوا ناصری نوشنق</h3>
+                <p class="team__role" data-i18n="about.team.shivaRole">مدیرعامل</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="team__item team__item--coo" data-reveal="zoom">
+            <article class="team__card" data-panel-fx aria-labelledby="team-omid-name">
+              <span class="team__band" aria-hidden="true">
+                <img class="team__screw" src="assets/images/screw.webp" width="404" height="400" alt="" decoding="async">
+              </span>
+              <div class="team__plate" data-fx-tilt>
+                <div class="team__clip" data-fx-clip>
+                  <img
+                    class="team__img"
+                    data-fx-drift
+                    src="assets/images/omid.webp"
+                    width="500"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                    alt="پرتره مینی‌فیگور لگویی امید قانع با موهای خاکستری فر و هودی خاکستری"
+                    data-i18n-attr="alt:about.team.omidAlt"
+                  >
+                  <span class="team__film" data-film aria-hidden="true">
+                    <canvas class="team__film-grain"></canvas>
+                    <span class="team__film-vignette"></span>
+                    <span class="team__film-flicker"></span>
+                  </span>
+                  <span class="team__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="team__body">
+                <h3 class="team__name" id="team-omid-name" data-i18n="about.team.omidName">امید قانع</h3>
+                <p class="team__role" data-i18n="about.team.omidRole">مدیر عملیات</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="team__item team__item--cto" data-reveal="zoom">
+            <article class="team__card" data-panel-fx aria-labelledby="team-keyhan-name">
+              <span class="team__band" aria-hidden="true">
+                <img class="team__screw" src="assets/images/screw.webp" width="404" height="400" alt="" decoding="async">
+              </span>
+              <div class="team__plate" data-fx-tilt>
+                <div class="team__clip" data-fx-clip>
+                  <img
+                    class="team__img"
+                    data-fx-drift
+                    src="assets/images/keyhan.webp"
+                    width="500"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                    alt="پرتره مینی‌فیگور لگویی کیهان جنت‌خواه با عینک مشکی و پیراهن قرمز"
+                    data-i18n-attr="alt:about.team.keyhanAlt"
+                  >
+                  <span class="team__film" data-film aria-hidden="true">
+                    <canvas class="team__film-grain"></canvas>
+                    <span class="team__film-vignette"></span>
+                    <span class="team__film-flicker"></span>
+                  </span>
+                  <span class="team__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="team__body">
+                <h3 class="team__name" id="team-keyhan-name" data-i18n="about.team.keyhanName">کیهان جنت‌خواه</h3>
+                <p class="team__role" data-i18n="about.team.keyhanRole">مدیر فنی و IT</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="site-footer__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.7 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+    </svg>
+
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="index.html">
+            <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+          </a>
+
+          <ul class="site-footer__contacts" role="list">
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-bell"></use>
+                </svg>
+              </span>
+              <div class="site-footer__contact-body">
+                <p class="site-footer__phone-line">
+                  <a class="site-footer__phone" href="tel:+982191013700" dir="ltr" data-i18n="footer.phone">۰۲۱-۹۱۰۱۳۷۰۰</a>
+                </p>
+              </div>
+            </li>
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-map-pin"></use>
+                </svg>
+              </span>
+              <p class="site-footer__address">
+                <span class="site-footer__label" data-i18n="footer.addressLabel">آدرس:</span>
+                <span data-i18n="footer.address">تهران، میدان آزادی، ابتدای اتوبان لشگری، نبش خیابان آزمون‌نیا (بیمه دوم)، کارخانه نوآوری آزادی.</span>
+              </p>
+            </li>
+          </ul>
+
+          <ul class="site-footer__socials" role="list">
+            <li>
+              <a class="site-footer__social" href="https://www.aparat.com/vpon/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/aparat.png" alt="" width="100" height="102">
+                <span data-i18n="footer.socialAparat">آپارات</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.instagram.com/vpon.ir/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/instagram.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialInstagram">اینستاگرام</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.linkedin.com/company/vpon-ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/linkedin.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialLinkedin">لینکدین</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.youtube.com/@vpon" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/youtube.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialYoutube">یوتیوب</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://twitter.com/vpon_ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/x.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialX">ایکس</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="mailto:info@vpon.ir">
+                <img src="assets/images/footer/email.png" alt="" width="100" height="100">
+                <span dir="ltr" data-i18n="footer.email">info@vpon.ir</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <nav class="site-footer__nav" aria-labelledby="footer-links-title">
+          <h2 class="site-footer__title" id="footer-links-title" data-i18n="footer.linksTitle">دسترسی سریع</h2>
+          <ul class="site-footer__links" role="list">
+            <li>
+              <a class="site-footer__link" href="index.html" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="about.html" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="contact.html" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+          <a class="btn btn--primary site-footer__cta" href="request.html">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </nav>
+
+        <div class="site-footer__licenses">
+          <h2 class="site-footer__title" id="footer-licenses-title" data-i18n="footer.licensesTitle">مجوزها</h2>
+          <p class="site-footer__copyright" data-i18n="footer.copyright">تمامی حقوق متعلق به شرکت صنعت بندار پارس فرتاک است.</p>
+          <ul class="site-footer__badges" aria-labelledby="footer-licenses-title" role="list">
+            <li>
+              <a class="site-footer__badge" href="https://trustseal.enamad.ir/?id=235431&amp;code=MU1NVfT4tK47xaHNxUys" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/enamad.png" alt="نماد اعتماد الکترونیکی (اینماد)" data-i18n-attr="alt:footer.licenseEnamad" width="250" height="230" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://ecunion.ir/verify/vpon.ir?token=831388261a3529c334fb" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/senf.jpg" alt="عضو اتحادیه کشوری کسب‌وکارهای مجازی" data-i18n-attr="alt:footer.licenseSenf" width="247" height="376" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://creativepanel.isti.ir/profile/creative/14009365586/certification/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/creative.png" alt="برنامه توسعه زیست‌بوم واحدهای خلاق" data-i18n-attr="alt:footer.licenseCreative" width="556" height="555" decoding="async">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cta-bar">
+    <svg class="cta-bar__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.8 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+    </svg>
+    <a class="btn btn--primary cta-bar__cta" href="request.html">
+      <span data-i18n="cta.request">درخواست همکاری</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+      </svg>
+    </a>
+  </div>
+
+  <div class="chat" data-chat>
+    <button class="chat__launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="گفتگو با ویپان" data-i18n-attr="aria-label:chat.open" data-chat-launcher>
+      <span class="chat__tip" data-i18n="chat.tip">جواب سؤالاتون اینجاست.</span>
+      <img class="chat__avatar" src="assets/images/chat.webp" width="700" height="700" alt="" decoding="async">
+    </button>
+
+    <div class="chat__panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" tabindex="-1" inert data-chat-panel>
+      <header class="chat__head">
+        <h2 class="chat__title" id="chat-title" data-i18n="chat.title">پاسخ به سؤالات</h2>
+        <button class="chat__close" type="button" aria-label="بستن گفتگو" data-i18n-attr="aria-label:chat.close" data-chat-close>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-x"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="chat__thread" role="log" aria-live="polite" data-chat-thread data-lenis-prevent>
+        <div class="chat__asks" data-chat-asks></div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/gsap/SplitText.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script defer src="assets/vendor/lenis/lenis.min.js"></script>
+  <script defer src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script defer src="assets/vendor/lottie/lottie_light.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

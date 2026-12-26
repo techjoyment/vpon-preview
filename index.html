@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ویپان | شریک عملیات میدانی</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/logo-sign.svg">
+
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=33">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var stored = localStorage.getItem("vpon:locale");
+        var wanted = new URLSearchParams(location.search).get("lang") || stored;
+        if (wanted && wanted.toLowerCase().split("-")[0] !== root.lang.toLowerCase().split("-")[0]) {
+          root.classList.add("i18n-loading");
+          setTimeout(function () { root.classList.remove("i18n-loading"); }, 1500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="has-cta-bar">
+  <header class="site-header">
+    <div class="site-header__scrim" aria-hidden="true"></div>
+
+    <div class="site-header__inner">
+      <div class="site-header__bar">
+        <a class="site-header__brand" href="index.html">
+          <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+        </a>
+
+        <nav class="site-nav" aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="site-nav__list" role="list">
+            <li>
+              <a class="site-nav__link is-active" href="index.html" aria-current="page" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="about.html" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="lang-switch" type="button" data-lang-switch aria-label="تغییر زبان به عربی" title="تغییر زبان به عربی" data-i18n-attr="aria-label:langSwitch.label,title:langSwitch.label">
+            <span class="lang-switch__label lang-switch__label--fa" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.fa">فارسی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.faShort">FA</span>
+            </span>
+            <span class="lang-switch__lever-wrap" aria-hidden="true">
+              <span class="lang-switch__socket"></span>
+              <span class="lang-switch__lever"></span>
+            </span>
+            <span class="lang-switch__label lang-switch__label--ar" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.ar">عربی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.arShort">AR</span>
+            </span>
+          </button>
+
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="منو" data-i18n-attr="aria-label:nav.menu">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </button>
+
+          <a class="btn btn--primary site-header__cta" href="request.html">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </div>
+
+        <svg class="site-header__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.8 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+        </svg>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" inert>
+        <nav aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="mobile-menu__list" role="list">
+            <li>
+              <a class="mobile-menu__link is-active" href="index.html" aria-current="page">
+                <span data-i18n="nav.home">آشنایی با ویپان</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="portfolio.html">
+                <span data-i18n="nav.portfolio">شرکا و نمونه‌کارها</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="about.html">
+                <span data-i18n="nav.about">درباره ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="contact.html">
+                <span data-i18n="nav.contact">ارتباط با ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__panel" data-reveal="zoom">
+          <div class="hero__frame">
+            <div class="hero__clip">
+              <svg class="hero__stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <filter id="hero-badge-shadow" x="-60%" y="-60%" width="220%" height="230%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#001135" flood-opacity="0.38"/>
+                  </filter>
+                </defs>
+                <image href="assets/images/hero-bg.webp" width="1920" height="1080"/>
+                <g class="hero__parallax">
+                  <g class="hero__float">
+                    <image href="assets/images/hero-land.webp" x="630" y="36" width="620" height="620"/>
+                    <g class="hero__chest-badge" filter="url(#hero-badge-shadow)" transform="rotate(8 1066 296)">
+                      <circle class="hero__chest-badge-disc" cx="1066" cy="296" r="30"/>
+                      <image href="assets/images/brand/logo-sign.svg" x="1052.9" y="277" width="26.2" height="38"/>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <span class="hero__film" data-film aria-hidden="true">
+                <canvas class="hero__film-grain"></canvas>
+                <span class="hero__film-vignette"></span>
+                <span class="hero__film-flicker"></span>
+              </span>
+              <span class="hero__dots" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__caption" data-reveal data-reveal-on="load">
+          <div class="hero__box">
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__title-brand" data-i18n="hero.titleBrand">ویپان،</span>
+              <span data-i18n="hero.title">قهرمان میدان</span>
+            </h1>
+            <p class="hero__desc" data-i18n="hero.description">از حالا می‌تونید مدیریت کامل چرخه عملیات میدانی سازمانتون رو بدون دغدغه به ویپان بسپارید.</p>
+            <ul class="hero__checks" role="list">
+              <li class="hero__check">
+                <span class="hero__check-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-check"></use>
+                  </svg>
+                </span>
+                <span data-i18n="hero.checkCoverage">پوشش گسترده خدمات در صنایع مختلف</span>
+              </li>
+              <li class="hero__check">
+                <span class="hero__check-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-check"></use>
+                  </svg>
+                </span>
+                <span data-i18n="hero.checkScale">مدیریت پروژه‌های کلان و درخواست‌های خُرد در مقیاس بالا</span>
+              </li>
+              <li class="hero__check">
+                <span class="hero__check-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-check"></use>
+                  </svg>
+                </span>
+                <span data-i18n="hero.checkWhiteLabel">امکان ارائه خدمات در قالب وایت‌لیبل</span>
+              </li>
+            </ul>
+            <div class="hero__actions">
+              <a class="btn btn--outline" href="#story">
+                <span data-i18n="cta.learnMore">آشنایی بیشتر</span>
+              </a>
+              <a class="btn btn--primary" href="request.html">
+                <span data-i18n="cta.request">درخواست همکاری</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="employer" id="story" aria-label="روایت کارفرما" data-i18n-attr="aria-label:employer.label">
+      <div class="employer__inner">
+        <ol class="employer__flow" role="list">
+          <li class="employer__step employer__step--1" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step1">۱</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/employer-01.webp"
+                    width="1376"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="کارفرمای ناراضی پشت میز دفتر، با جرثقیل ساختمانی در پس‌زمینه"
+                    data-i18n-attr="alt:employer.alt1"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--1a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--balloon">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.quote1">پروژه درست جلو نمی‌ره!</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="employer__bubble employer__bubble--1b" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--pill">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.quote2">ما از پسش برنمی‌آیم!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--2" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step2">۲</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/employer-02.webp"
+                    width="1376"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="نمای نزدیک کارفرمای عصبانی در دفتر کار"
+                    data-i18n-attr="alt:employer.alt2"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--2a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rect">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.quote3">یه گزارش از وضعیت پیشرفت ندارم.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--3" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step3">۳</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/employer-03.webp"
+                    width="1376"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="نمای بسیار نزدیک از چهره عصبانی و سرخ‌شده کارفرما"
+                    data-i18n-attr="alt:employer.alt3"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--3a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--balloon-end">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.quote4">مشتری، شرکا و نیروها همه ناراضی‌ان!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--4" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step4">۴</span>
+
+            <!-- Outside the frame on purpose: on desktop this balloon breaks past the panel edge -->
+            <div class="employer__bubble employer__bubble--4a" data-bubble>
+              <div class="employer__bubble-body">
+                <div class="employer__bubble-card employer__bubble-card--rounded">
+                  <p class="employer__bubble-text">
+                    <span class="employer__line" data-bubble-text data-i18n="employer.introLine1">من ویپانم! شریک عملیات میدانی.</span>
+                    <span class="employer__line" data-bubble-text data-i18n="employer.introLine2">بیا بهت نشون بدم چطوری می‌تونم مشکلت رو حل کنم.</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/hero-intro.webp"
+                    width="1376"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="کارفرمای شوکه‌شده پشت میز و ویپان که کنار او ایستاده است"
+                    data-i18n-attr="alt:employer.alt4"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--4b" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--balloon-end">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.quote5">چی؟!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--5" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step5">۵</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/break-window.webp"
+                    width="1376"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان در حال پرواز است و کارفرمای عصبانی را از پنجره شکسته بیرون می‌برد"
+                    data-i18n-attr="alt:employer.alt5"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--5a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--pill">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.quote6">اوووه!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--6" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step6">۶</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/wrong.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان به نیروی غیرمتخصصی اشاره می‌کند که با تجهیزات برقی کار اشتباهی انجام می‌دهد و کارفرما با نگرانی کنار او ایستاده است"
+                    data-i18n-attr="alt:employer.alt6"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--6a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--balloon">
+                      <p class="employer__bubble-text">
+                        <span class="employer__line" data-bubble-text data-i18n="employer.explainLine1">نیروهای غیرمتخصص بدون برنامه و مدیریت</span>
+                        <span class="employer__line" data-bubble-text data-i18n="employer.explainLine2">به حال خودشون رها شدن.</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--7" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step7">۷</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/sleep.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="کارگر خسته با کلاه سبز روی نیمکت چوبی خوابیده است"
+                    data-i18n-attr="alt:employer.alt7"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--7a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text">
+                        <span class="employer__zzz" data-bubble-text>Zzzz</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="employer__bubble employer__bubble--7b" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.explain7">با نوسان تقاضا، مدیریت هزینه و بهره‌وری نیروهای اختصاصی سخته.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--8" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step8">۸</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/water-pipe.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ترکیدگی لوله آب و فوران شدید آن در حالی که زنی با نگرانی کنارش نشسته است"
+                    data-i18n-attr="alt:employer.alt8"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--8a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.explain8">نبودِ استاندارد کاری و نظارت مستمر، باعث نارضایتی مشتری‌ها و دوباره‌کاری می‌شه.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--9" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step9">۹</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/arm.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="دست زرد ویپان در حال نگه داشتن یک کنترلر آبی با آیکون بازوی عضلانی و دکمه‌های مثبت و منفی در برابر آسمان آبی"
+                    data-i18n-attr="alt:employer.alt9"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--9a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text">
+                        <span class="employer__line" data-bubble-text data-i18n="employer.explain9a">با ویپان یک بازوی مقیاس‌پذیر داری.</span>
+                        <span class="employer__line" data-bubble-text data-i18n="employer.explain9b">تعداد و تخصص نیروها با نوسان تقاضا تنظیم و مدیریت می‌شه.</span>
+                        <span class="employer__line" data-bubble-text data-i18n="employer.explain9c">کل فرآیند عملیات از جذب نیرو تا هپی‌کال هم با ویپان مدیریت می‌شه.</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--10" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step10">۱۰</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/extra-arms.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="کارفرمای خندان با چهار دست، تبلت آبی درخشان را در دست گرفته است"
+                    data-i18n-attr="alt:employer.alt10"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--10a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--balloon">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.explain10">ولی چطور؟</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--11" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step11">۱۱</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/network.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان از پشت کنسول آبی در برابر جمعیت بزرگی از کارگران کلاه‌ایمنی در غروب شهر ایستاده است"
+                    data-i18n-attr="alt:employer.alt11"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--11a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.explain11">با داشتن شبکه‌ای از متخصص‌های منتخب توی شهرهای مختلف، نیروی مناسب برای عملیات در محل انتخاب و اعزام می‌شه.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--12" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step12">۱۲</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/fsm.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان در آسمان تبلتی درخشان در دست دارد و دو بازوی رباتیک، کارگران کلاه‌ایمنی را روی پشت‌بام شهر بالا گرفته‌اند"
+                    data-i18n-attr="alt:employer.alt12"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--12a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.explain12">نرم‌افزار اختصاصی مدیریت عملیات میدانی (FSM) امکان تخصیص، مدیریت و نظارت روی اجرا رو در مقیاس بالا فراهم کرده.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--13" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step13">۱۳</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/report.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="کارفرمای خندان پشت میز دفتر در حال تماشای داشبورد گزارش‌دهی روی نمایشگر و رادار سبز"
+                    data-i18n-attr="alt:employer.alt13"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--13a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.explain13">به لطف داشبورد گزارش‌دهی جامع، هر لحظه می‌تونی پیشرفت کار و وضعیت درخواست‌ها رو رصد کنی.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="employer__step employer__step--14" data-employer-panel>
+            <span class="employer__num" aria-hidden="true" data-reveal="zoom" data-reveal-delay="180" data-i18n="employer.step14">۱۴</span>
+            <div class="employer__frame" data-reveal="zoom" data-panel-fx>
+              <div class="employer__stage" data-fx-tilt>
+                <div class="employer__clip" data-fx-clip>
+                  <img
+                    class="employer__img"
+                    data-fx-drift
+                    src="assets/images/final.webp"
+                    width="1792"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ویپان با شنل قرمز و دست‌های به هم بسته در میان ابزارهای شناور ایستاده و لبخند می‌زند"
+                    data-i18n-attr="alt:employer.alt14"
+                  >
+                  <span class="employer__film" data-film aria-hidden="true">
+                    <canvas class="employer__film-grain"></canvas>
+                    <span class="employer__film-vignette"></span>
+                    <span class="employer__film-flicker"></span>
+                  </span>
+                  <span class="employer__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+
+                <div class="employer__bubble employer__bubble--14a" data-bubble>
+                  <div class="employer__bubble-body">
+                    <div class="employer__bubble-card employer__bubble-card--rounded">
+                      <p class="employer__bubble-text" data-bubble-text data-i18n="employer.explain14">اگه سازمان شما هم توی عملیات میدانی چالش داره، می‌تونه روی برون‌سپاری به ویپان حساب کنه.</p>
+                      <a class="btn btn--primary employer__bubble-cta" href="request.html">
+                        <span data-i18n="cta.request">درخواست همکاری</span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="site-footer__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.7 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+    </svg>
+
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="index.html">
+            <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+          </a>
+
+          <ul class="site-footer__contacts" role="list">
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-bell"></use>
+                </svg>
+              </span>
+              <div class="site-footer__contact-body">
+                <p class="site-footer__phone-line">
+                  <a class="site-footer__phone" href="tel:+982191013700" dir="ltr" data-i18n="footer.phone">۰۲۱-۹۱۰۱۳۷۰۰</a>
+                </p>
+              </div>
+            </li>
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-map-pin"></use>
+                </svg>
+              </span>
+              <p class="site-footer__address">
+                <span class="site-footer__label" data-i18n="footer.addressLabel">آدرس:</span>
+                <span data-i18n="footer.address">تهران، میدان آزادی، ابتدای اتوبان لشگری، نبش خیابان آزمون‌نیا (بیمه دوم)، کارخانه نوآوری آزادی.</span>
+              </p>
+            </li>
+          </ul>
+
+          <ul class="site-footer__socials" role="list">
+            <li>
+              <a class="site-footer__social" href="https://www.aparat.com/vpon/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/aparat.png" alt="" width="100" height="102">
+                <span data-i18n="footer.socialAparat">آپارات</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.instagram.com/vpon.ir/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/instagram.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialInstagram">اینستاگرام</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.linkedin.com/company/vpon-ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/linkedin.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialLinkedin">لینکدین</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.youtube.com/@vpon" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/youtube.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialYoutube">یوتیوب</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://twitter.com/vpon_ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/x.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialX">ایکس</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="mailto:info@vpon.ir">
+                <img src="assets/images/footer/email.png" alt="" width="100" height="100">
+                <span dir="ltr" data-i18n="footer.email">info@vpon.ir</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <nav class="site-footer__nav" aria-labelledby="footer-links-title">
+          <h2 class="site-footer__title" id="footer-links-title" data-i18n="footer.linksTitle">دسترسی سریع</h2>
+          <ul class="site-footer__links" role="list">
+            <li>
+              <a class="site-footer__link" href="index.html" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="about.html" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="contact.html" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+          <a class="btn btn--primary site-footer__cta" href="request.html">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </nav>
+
+        <div class="site-footer__licenses">
+          <h2 class="site-footer__title" id="footer-licenses-title" data-i18n="footer.licensesTitle">مجوزها</h2>
+          <p class="site-footer__copyright" data-i18n="footer.copyright">تمامی حقوق متعلق به شرکت صنعت بندار پارس فرتاک است.</p>
+          <ul class="site-footer__badges" aria-labelledby="footer-licenses-title" role="list">
+            <li>
+              <a class="site-footer__badge" href="https://trustseal.enamad.ir/?id=235431&amp;code=MU1NVfT4tK47xaHNxUys" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/enamad.png" alt="نماد اعتماد الکترونیکی (اینماد)" data-i18n-attr="alt:footer.licenseEnamad" width="250" height="230" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://ecunion.ir/verify/vpon.ir?token=831388261a3529c334fb" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/senf.jpg" alt="عضو اتحادیه کشوری کسب‌وکارهای مجازی" data-i18n-attr="alt:footer.licenseSenf" width="247" height="376" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://creativepanel.isti.ir/profile/creative/14009365586/certification/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/creative.png" alt="برنامه توسعه زیست‌بوم واحدهای خلاق" data-i18n-attr="alt:footer.licenseCreative" width="556" height="555" decoding="async">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cta-bar">
+    <svg class="cta-bar__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.8 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+    </svg>
+    <a class="btn btn--primary cta-bar__cta" href="request.html">
+      <span data-i18n="cta.request">درخواست همکاری</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+      </svg>
+    </a>
+  </div>
+
+  <div class="chat" data-chat>
+    <button class="chat__launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="گفتگو با ویپان" data-i18n-attr="aria-label:chat.open" data-chat-launcher>
+      <span class="chat__tip" data-i18n="chat.tip">جواب سؤالاتون اینجاست.</span>
+      <img class="chat__avatar" src="assets/images/chat.webp" width="700" height="700" alt="" decoding="async">
+    </button>
+
+    <div class="chat__panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" tabindex="-1" inert data-chat-panel>
+      <header class="chat__head">
+        <h2 class="chat__title" id="chat-title" data-i18n="chat.title">پاسخ به سؤالات</h2>
+        <button class="chat__close" type="button" aria-label="بستن گفتگو" data-i18n-attr="aria-label:chat.close" data-chat-close>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-x"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="chat__thread" role="log" aria-live="polite" data-chat-thread data-lenis-prevent>
+        <div class="chat__asks" data-chat-asks></div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/gsap/SplitText.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script defer src="assets/vendor/lenis/lenis.min.js"></script>
+  <script defer src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script defer src="assets/vendor/lottie/lottie_light.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

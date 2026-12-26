@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.requestTitle">ویپان | درخواست همکاری</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/logo-sign.svg">
+
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=33">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var stored = localStorage.getItem("vpon:locale");
+        var wanted = new URLSearchParams(location.search).get("lang") || stored;
+        if (wanted && wanted.toLowerCase().split("-")[0] !== root.lang.toLowerCase().split("-")[0]) {
+          root.classList.add("i18n-loading");
+          setTimeout(function () { root.classList.remove("i18n-loading"); }, 1500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__scrim" aria-hidden="true"></div>
+
+    <div class="site-header__inner">
+      <div class="site-header__bar">
+        <a class="site-header__brand" href="index.html">
+          <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+        </a>
+
+        <nav class="site-nav" aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="site-nav__list" role="list">
+            <li>
+              <a class="site-nav__link" href="index.html" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="about.html" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="lang-switch" type="button" data-lang-switch aria-label="تغییر زبان به عربی" title="تغییر زبان به عربی" data-i18n-attr="aria-label:langSwitch.label,title:langSwitch.label">
+            <span class="lang-switch__label lang-switch__label--fa" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.fa">فارسی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.faShort">FA</span>
+            </span>
+            <span class="lang-switch__lever-wrap" aria-hidden="true">
+              <span class="lang-switch__socket"></span>
+              <span class="lang-switch__lever"></span>
+            </span>
+            <span class="lang-switch__label lang-switch__label--ar" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.ar">عربی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.arShort">AR</span>
+            </span>
+          </button>
+
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="منو" data-i18n-attr="aria-label:nav.menu">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </button>
+
+          <a class="btn btn--primary site-header__cta" href="request.html" aria-current="page">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </div>
+
+        <svg class="site-header__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.8 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+        </svg>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" inert>
+        <nav aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="mobile-menu__list" role="list">
+            <li>
+              <a class="mobile-menu__link" href="index.html">
+                <span data-i18n="nav.home">آشنایی با ویپان</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="portfolio.html">
+                <span data-i18n="nav.portfolio">شرکا و نمونه‌کارها</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="about.html">
+                <span data-i18n="nav.about">درباره ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="contact.html">
+                <span data-i18n="nav.contact">ارتباط با ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="request" aria-labelledby="request-title">
+      <div class="request__inner">
+        <header class="request__masthead" data-reveal>
+          <span class="request__ribbon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h1 class="request__title" id="request-title"><span data-i18n="request.titleLead">با ویپان همه </span><span class="request__title-accent" data-i18n="request.titleAccent">راضی</span><span data-i18n="request.titleTail"> هستن!</span></h1>
+          <p class="request__desc" data-i18n="request.description">با برون‌سپاری همه یا بخشی از چرخه عملیات میدانی سازمانتون به ویپان، هم هزینه‌ها کمتر می‌شه و هم ذی‌نفعان، از جمله مشتری‌ها، رضایت بیشتری تجربه می‌کنن.</p>
+          <div class="request__cta">
+            <a class="btn btn--primary request__cta-send" href="#request-form">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-down"></use>
+              </svg>
+              <span data-i18n="request.cta.send">ارسال فرم درخواست</span>
+            </a>
+            <a class="btn btn--outline request__cta-call" href="tel:+982191013700">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-phone"></use>
+              </svg>
+              <span><span data-i18n="request.cta.call">تماس</span> (<span dir="ltr" data-i18n="footer.phone">۰۲۱-۹۱۰۱۳۷۰۰</span>)</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="request__poster" data-reveal="zoom">
+          <div class="request__frame" data-panel-fx>
+            <div class="request__stage" data-fx-tilt>
+              <div class="request__clip" data-fx-clip>
+                <img
+                  class="request__img"
+                  data-fx-drift
+                  src="assets/images/request.webp"
+                  width="1792"
+                  height="1024"
+                  fetchpriority="high"
+                  decoding="async"
+                  alt="ویپان با شنل قرمز و لباس آبی با مدیر سازمانی عبوس دست می‌دهد، در حالی که کاغذهای رنگی در آسمان آبی پراکنده‌اند و کارگران کلاه‌ایمنی در پس‌زمینه تشویق می‌کنند"
+                  data-i18n-attr="alt:request.alt"
+                >
+                <span class="request__film" data-film aria-hidden="true">
+                  <canvas class="request__film-grain"></canvas>
+                  <span class="request__film-vignette"></span>
+                  <span class="request__film-flicker"></span>
+                </span>
+                <span class="request__dots" data-fx-dots aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <span class="request__stamp" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-star-filled"></use>
+            </svg>
+          </span>
+        </div>
+
+        <div class="request__sheet" id="request-form" data-reveal>
+          <span class="request__sheet-clip" aria-hidden="true">
+            <img class="request__sheet-screw" src="assets/images/screw.webp" width="404" height="400" alt="" decoding="async">
+          </span>
+
+          <form
+            class="request__form"
+            data-request-form
+            aria-label="فرم درخواست همکاری"
+            data-i18n-attr="aria-label:request.form.label,data-msg-name-required:request.form.errors.nameRequired,data-msg-phone-required:request.form.errors.phoneRequired,data-msg-phone-invalid:request.form.errors.phoneInvalid,data-msg-website-invalid:request.form.errors.websiteInvalid,data-msg-failed:request.form.errors.failed"
+            novalidate
+          >
+            <div class="request__fields">
+              <div class="request__field">
+                <div class="request__label-row">
+                  <label class="request__label" for="request-name" data-i18n="request.form.name">نام و نام خانوادگی</label>
+                  <span class="request__required" aria-hidden="true">*</span>
+                </div>
+                <input
+                  class="request__input"
+                  id="request-name"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="نام فرد پاسخگو رو وارد کنید"
+                  data-i18n-attr="placeholder:request.form.namePlaceholder"
+                  aria-describedby="request-name-error"
+                  required
+                >
+                <p class="request__error" id="request-name-error" hidden></p>
+              </div>
+
+              <div class="request__field">
+                <div class="request__label-row">
+                  <label class="request__label" for="request-phone" data-i18n="request.form.phone">شماره تماس</label>
+                  <span class="request__required" aria-hidden="true">*</span>
+                </div>
+                <input
+                  class="request__input request__input--ltr"
+                  id="request-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  dir="ltr"
+                  placeholder="09xxxxxxxxx"
+                  aria-describedby="request-phone-error"
+                  required
+                >
+                <p class="request__error" id="request-phone-error" hidden></p>
+              </div>
+
+              <div class="request__field request__field--wide">
+                <div class="request__label-row">
+                  <label class="request__label" for="request-website" data-i18n="request.form.website">آدرس سایت</label>
+                  <span class="request__optional" data-i18n="request.form.optional">اختیاری</span>
+                </div>
+                <input
+                  class="request__input request__input--ltr"
+                  id="request-website"
+                  name="website"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="url"
+                  dir="ltr"
+                  placeholder="https://example.com"
+                  data-i18n-attr="placeholder:request.form.websitePlaceholder"
+                  aria-describedby="request-website-error"
+                >
+                <p class="request__error" id="request-website-error" hidden></p>
+              </div>
+
+              <div class="request__field request__field--wide">
+                <div class="request__label-row">
+                  <label class="request__label" for="request-description" data-i18n="request.form.description">توضیحات</label>
+                  <span class="request__optional" data-i18n="request.form.optional">اختیاری</span>
+                </div>
+                <textarea
+                  class="request__input"
+                  id="request-description"
+                  name="description"
+                  rows="4"
+                  placeholder="کمی از چالش‌های عملیات میدانی سازمانتون برامون بگید."
+                  data-i18n-attr="placeholder:request.form.descriptionPlaceholder"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="request__actions">
+              <button class="btn btn--primary request__submit" type="submit" data-request-submit>
+                <span data-i18n="request.form.submit">ارسال درخواست همکاری</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+                </svg>
+              </button>
+            </div>
+
+            <p class="request__alert" role="alert" data-request-alert hidden></p>
+          </form>
+
+          <div
+            class="request__success"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            data-request-success
+            hidden
+          >
+            <span class="request__success-seal" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-check"></use>
+              </svg>
+            </span>
+            <h2 class="request__success-title" data-i18n="request.successTitle">درخواست با موفقیت ثبت شد!</h2>
+            <p class="request__success-desc" data-i18n="request.successDescription">به‌زودی درخواستتون رو بررسی می‌کنیم و باهاتون تماس می‌گیریم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="site-footer__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.7 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+    </svg>
+
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="index.html">
+            <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+          </a>
+
+          <ul class="site-footer__contacts" role="list">
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-bell"></use>
+                </svg>
+              </span>
+              <div class="site-footer__contact-body">
+                <p class="site-footer__phone-line">
+                  <a class="site-footer__phone" href="tel:+982191013700" dir="ltr" data-i18n="footer.phone">۰۲۱-۹۱۰۱۳۷۰۰</a>
+                </p>
+              </div>
+            </li>
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-map-pin"></use>
+                </svg>
+              </span>
+              <p class="site-footer__address">
+                <span class="site-footer__label" data-i18n="footer.addressLabel">آدرس:</span>
+                <span data-i18n="footer.address">تهران، میدان آزادی، ابتدای اتوبان لشگری، نبش خیابان آزمون‌نیا (بیمه دوم)، کارخانه نوآوری آزادی.</span>
+              </p>
+            </li>
+          </ul>
+
+          <ul class="site-footer__socials" role="list">
+            <li>
+              <a class="site-footer__social" href="https://www.aparat.com/vpon/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/aparat.png" alt="" width="100" height="102">
+                <span data-i18n="footer.socialAparat">آپارات</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.instagram.com/vpon.ir/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/instagram.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialInstagram">اینستاگرام</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.linkedin.com/company/vpon-ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/linkedin.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialLinkedin">لینکدین</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.youtube.com/@vpon" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/youtube.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialYoutube">یوتیوب</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://twitter.com/vpon_ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/x.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialX">ایکس</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="mailto:info@vpon.ir">
+                <img src="assets/images/footer/email.png" alt="" width="100" height="100">
+                <span dir="ltr" data-i18n="footer.email">info@vpon.ir</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <nav class="site-footer__nav" aria-labelledby="footer-links-title">
+          <h2 class="site-footer__title" id="footer-links-title" data-i18n="footer.linksTitle">دسترسی سریع</h2>
+          <ul class="site-footer__links" role="list">
+            <li>
+              <a class="site-footer__link" href="index.html" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="about.html" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="contact.html" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+          <a class="btn btn--primary site-footer__cta" href="request.html">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </nav>
+
+        <div class="site-footer__licenses">
+          <h2 class="site-footer__title" id="footer-licenses-title" data-i18n="footer.licensesTitle">مجوزها</h2>
+          <p class="site-footer__copyright" data-i18n="footer.copyright">تمامی حقوق متعلق به شرکت صنعت بندار پارس فرتاک است.</p>
+          <ul class="site-footer__badges" aria-labelledby="footer-licenses-title" role="list">
+            <li>
+              <a class="site-footer__badge" href="https://trustseal.enamad.ir/?id=235431&amp;code=MU1NVfT4tK47xaHNxUys" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/enamad.png" alt="نماد اعتماد الکترونیکی (اینماد)" data-i18n-attr="alt:footer.licenseEnamad" width="250" height="230" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://ecunion.ir/verify/vpon.ir?token=831388261a3529c334fb" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/senf.jpg" alt="عضو اتحادیه کشوری کسب‌وکارهای مجازی" data-i18n-attr="alt:footer.licenseSenf" width="247" height="376" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://creativepanel.isti.ir/profile/creative/14009365586/certification/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/creative.png" alt="برنامه توسعه زیست‌بوم واحدهای خلاق" data-i18n-attr="alt:footer.licenseCreative" width="556" height="555" decoding="async">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="chat" data-chat>
+    <button class="chat__launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="گفتگو با ویپان" data-i18n-attr="aria-label:chat.open" data-chat-launcher>
+      <span class="chat__tip" data-i18n="chat.tip">جواب سؤالاتون اینجاست.</span>
+      <img class="chat__avatar" src="assets/images/chat.webp" width="700" height="700" alt="" decoding="async">
+    </button>
+
+    <div class="chat__panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" tabindex="-1" inert data-chat-panel>
+      <header class="chat__head">
+        <h2 class="chat__title" id="chat-title" data-i18n="chat.title">پاسخ به سؤالات</h2>
+        <button class="chat__close" type="button" aria-label="بستن گفتگو" data-i18n-attr="aria-label:chat.close" data-chat-close>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-x"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="chat__thread" role="log" aria-live="polite" data-chat-thread data-lenis-prevent>
+        <div class="chat__asks" data-chat-asks></div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/gsap/SplitText.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script defer src="assets/vendor/lenis/lenis.min.js"></script>
+  <script defer src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script defer src="assets/vendor/lottie/lottie_light.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

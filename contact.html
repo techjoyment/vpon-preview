@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.contactTitle">ویپان | ارتباط با ما</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/logo-sign.svg">
+
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/pelak/Pelak-Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=33">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var stored = localStorage.getItem("vpon:locale");
+        var wanted = new URLSearchParams(location.search).get("lang") || stored;
+        if (wanted && wanted.toLowerCase().split("-")[0] !== root.lang.toLowerCase().split("-")[0]) {
+          root.classList.add("i18n-loading");
+          setTimeout(function () { root.classList.remove("i18n-loading"); }, 1500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="has-cta-bar">
+  <header class="site-header">
+    <div class="site-header__scrim" aria-hidden="true"></div>
+
+    <div class="site-header__inner">
+      <div class="site-header__bar">
+        <a class="site-header__brand" href="index.html">
+          <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+        </a>
+
+        <nav class="site-nav" aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="site-nav__list" role="list">
+            <li>
+              <a class="site-nav__link" href="index.html" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="about.html" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-nav__link is-active" href="contact.html" aria-current="page" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="lang-switch" type="button" data-lang-switch aria-label="تغییر زبان به عربی" title="تغییر زبان به عربی" data-i18n-attr="aria-label:langSwitch.label,title:langSwitch.label">
+            <span class="lang-switch__label lang-switch__label--fa" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.fa">فارسی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.faShort">FA</span>
+            </span>
+            <span class="lang-switch__lever-wrap" aria-hidden="true">
+              <span class="lang-switch__socket"></span>
+              <span class="lang-switch__lever"></span>
+            </span>
+            <span class="lang-switch__label lang-switch__label--ar" aria-hidden="true">
+              <span class="lang-switch__word" data-i18n="langSwitch.ar">عربی</span>
+              <span class="lang-switch__short" data-i18n="langSwitch.arShort">AR</span>
+            </span>
+          </button>
+
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="منو" data-i18n-attr="aria-label:nav.menu">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </button>
+
+          <a class="btn btn--primary site-header__cta" href="request.html">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </div>
+
+        <svg class="site-header__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.8 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+        </svg>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" inert>
+        <nav aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.label">
+          <ul class="mobile-menu__list" role="list">
+            <li>
+              <a class="mobile-menu__link" href="index.html">
+                <span data-i18n="nav.home">آشنایی با ویپان</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="portfolio.html">
+                <span data-i18n="nav.portfolio">شرکا و نمونه‌کارها</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link" href="about.html">
+                <span data-i18n="nav.about">درباره ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu__link is-active" href="contact.html" aria-current="page">
+                <span data-i18n="nav.contact">ارتباط با ما</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-chevron-left"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <div class="contact__intro">
+          <div class="contact__copy" data-reveal>
+            <h1 class="contact__title" id="contact-title" data-i18n="contact.title">آماده یک گفتگو هستیم</h1>
+            <p class="contact__desc" data-i18n="contact.description">با هر روش ارتباطی که راحتید، پاسخگوی شما هستیم.</p>
+          </div>
+
+          <div class="contact__media" data-reveal="zoom">
+            <div class="contact__frame" data-panel-fx>
+              <div class="contact__stage" data-fx-tilt>
+                <div class="contact__clip" data-fx-clip>
+                  <img
+                    class="contact__img"
+                    data-fx-drift
+                    src="assets/images/contact.webp"
+                    width="1792"
+                    height="1024"
+                    fetchpriority="high"
+                    decoding="async"
+                    alt="ویپان، مینی‌فیگور لگویی با کت‌وشلوار آبی و شنل قرمز، روی صندلی آبی و زرد نشسته و با دست به صندلی خالی روبه‌رویش اشاره می‌کند"
+                    data-i18n-attr="alt:contact.alt"
+                  >
+                  <span class="contact__film" data-film aria-hidden="true">
+                    <canvas class="contact__film-grain"></canvas>
+                    <span class="contact__film-vignette"></span>
+                    <span class="contact__film-flicker"></span>
+                  </span>
+                  <span class="contact__dots" data-fx-dots aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <span class="contact__badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-message-dots"></use>
+                </svg>
+              </span>
+            </div>
+            <span class="contact__slab" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="contact__details">
+          <ul class="contact__channels" role="list">
+            <li class="contact__channel-item" data-reveal>
+              <div class="contact__channel contact__channel--phone">
+                <span class="contact__chip" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                    <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-bell"></use>
+                  </svg>
+                </span>
+                <div class="contact__channel-body">
+                  <h2 class="contact__channel-title" data-i18n="contact.phoneTitle">شماره تماس</h2>
+                  <a class="contact__phone" href="tel:+982191013700" dir="ltr" data-i18n="footer.phone">۰۲۱-۹۱۰۱۳۷۰۰</a>
+                </div>
+              </div>
+            </li>
+            <li class="contact__channel-item" data-reveal>
+              <div class="contact__channel contact__channel--address">
+                <span class="contact__chip" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                    <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-map-pin"></use>
+                  </svg>
+                </span>
+                <div class="contact__channel-body">
+                  <h2 class="contact__channel-title" data-i18n="contact.addressTitle">نشانی</h2>
+                  <p class="contact__address" data-i18n="footer.address">تهران، میدان آزادی، ابتدای اتوبان لشگری، نبش خیابان آزمون‌نیا (بیمه دوم)، کارخانه نوآوری آزادی.</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contact__socials-wrap" data-reveal data-reveal-on="load" data-reveal-delay="360">
+            <section class="contact__socials-panel" aria-labelledby="contact-socials-title">
+              <h2 class="contact__socials-title" id="contact-socials-title" data-i18n="contact.socialsTitle">سایر راه‌های ارتباطی</h2>
+              <ul class="contact__socials" role="list">
+                <li>
+                  <a class="contact__social" href="https://www.aparat.com/vpon/" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/footer/aparat.png" alt="" width="100" height="102">
+                    <span data-i18n="footer.socialAparat">آپارات</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact__social" href="https://www.instagram.com/vpon.ir/" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/footer/instagram.png" alt="" width="100" height="100">
+                    <span data-i18n="footer.socialInstagram">اینستاگرام</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact__social" href="https://www.linkedin.com/company/vpon-ir" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/footer/linkedin.png" alt="" width="100" height="100">
+                    <span data-i18n="footer.socialLinkedin">لینکدین</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact__social" href="https://www.youtube.com/@vpon" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/footer/youtube.png" alt="" width="100" height="100">
+                    <span data-i18n="footer.socialYoutube">یوتیوب</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact__social" href="https://twitter.com/vpon_ir" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/footer/x.png" alt="" width="100" height="100">
+                    <span data-i18n="footer.socialX">ایکس</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact__social" href="mailto:info@vpon.ir">
+                    <img src="assets/images/footer/email.png" alt="" width="100" height="100">
+                    <span dir="ltr" data-i18n="footer.email">info@vpon.ir</span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="site-footer__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.7 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+    </svg>
+
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="index.html">
+            <img src="assets/images/brand/logo-full.svg" alt="VPON" width="398" height="151">
+          </a>
+
+          <ul class="site-footer__contacts" role="list">
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-bell"></use>
+                </svg>
+              </span>
+              <div class="site-footer__contact-body">
+                <p class="site-footer__phone-line">
+                  <a class="site-footer__phone" href="tel:+982191013700" dir="ltr" data-i18n="footer.phone">۰۲۱-۹۱۰۱۳۷۰۰</a>
+                </p>
+              </div>
+            </li>
+            <li class="site-footer__contact">
+              <span class="site-footer__chip" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-map-pin"></use>
+                </svg>
+              </span>
+              <p class="site-footer__address">
+                <span class="site-footer__label" data-i18n="footer.addressLabel">آدرس:</span>
+                <span data-i18n="footer.address">تهران، میدان آزادی، ابتدای اتوبان لشگری، نبش خیابان آزمون‌نیا (بیمه دوم)، کارخانه نوآوری آزادی.</span>
+              </p>
+            </li>
+          </ul>
+
+          <ul class="site-footer__socials" role="list">
+            <li>
+              <a class="site-footer__social" href="https://www.aparat.com/vpon/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/aparat.png" alt="" width="100" height="102">
+                <span data-i18n="footer.socialAparat">آپارات</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.instagram.com/vpon.ir/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/instagram.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialInstagram">اینستاگرام</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.linkedin.com/company/vpon-ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/linkedin.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialLinkedin">لینکدین</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://www.youtube.com/@vpon" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/youtube.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialYoutube">یوتیوب</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="https://twitter.com/vpon_ir" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/x.png" alt="" width="100" height="100">
+                <span data-i18n="footer.socialX">ایکس</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social" href="mailto:info@vpon.ir">
+                <img src="assets/images/footer/email.png" alt="" width="100" height="100">
+                <span dir="ltr" data-i18n="footer.email">info@vpon.ir</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <nav class="site-footer__nav" aria-labelledby="footer-links-title">
+          <h2 class="site-footer__title" id="footer-links-title" data-i18n="footer.linksTitle">دسترسی سریع</h2>
+          <ul class="site-footer__links" role="list">
+            <li>
+              <a class="site-footer__link" href="index.html" data-i18n="nav.home">آشنایی با ویپان</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="portfolio.html" data-i18n="nav.portfolio">شرکا و نمونه‌کارها</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="about.html" data-i18n="nav.about">درباره ما</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="contact.html" data-i18n="nav.contact">ارتباط با ما</a>
+            </li>
+          </ul>
+          <a class="btn btn--primary site-footer__cta" href="request.html">
+            <span data-i18n="cta.request">درخواست همکاری</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+            </svg>
+          </a>
+        </nav>
+
+        <div class="site-footer__licenses">
+          <h2 class="site-footer__title" id="footer-licenses-title" data-i18n="footer.licensesTitle">مجوزها</h2>
+          <p class="site-footer__copyright" data-i18n="footer.copyright">تمامی حقوق متعلق به شرکت صنعت بندار پارس فرتاک است.</p>
+          <ul class="site-footer__badges" aria-labelledby="footer-licenses-title" role="list">
+            <li>
+              <a class="site-footer__badge" href="https://trustseal.enamad.ir/?id=235431&amp;code=MU1NVfT4tK47xaHNxUys" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/enamad.png" alt="نماد اعتماد الکترونیکی (اینماد)" data-i18n-attr="alt:footer.licenseEnamad" width="250" height="230" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://ecunion.ir/verify/vpon.ir?token=831388261a3529c334fb" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/senf.jpg" alt="عضو اتحادیه کشوری کسب‌وکارهای مجازی" data-i18n-attr="alt:footer.licenseSenf" width="247" height="376" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__badge" href="https://creativepanel.isti.ir/profile/creative/14009365586/certification/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/footer/creative.png" alt="برنامه توسعه زیست‌بوم واحدهای خلاق" data-i18n-attr="alt:footer.licenseCreative" width="556" height="555" decoding="async">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cta-bar">
+    <svg class="cta-bar__rule" viewBox="0 0 1440 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 3.4C40 3.1 80 2.9 120 3C170 3.1 220 3.6 260 3.6C310 3.6 360 3.2 400 3.1C450 3 500 2.8 540 2.8C600 2.8 640 3.4 700 3.4C750 3.4 800 3 840 3C890 3 930 3.7 980 3.7C1030 3.7 1070 3.3 1120 3.2C1170 3.1 1220 2.8 1260 2.8C1310 2.8 1340 3.5 1380 3.5C1400 3.5 1420 3.3 1440 3.2V6H0Z"/>
+    </svg>
+    <a class="btn btn--primary cta-bar__cta" href="request.html">
+      <span data-i18n="cta.request">درخواست همکاری</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-arrow-left"></use>
+      </svg>
+    </a>
+  </div>
+
+  <div class="chat" data-chat>
+    <button class="chat__launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="گفتگو با ویپان" data-i18n-attr="aria-label:chat.open" data-chat-launcher>
+      <span class="chat__tip" data-i18n="chat.tip">جواب سؤالاتون اینجاست.</span>
+      <img class="chat__avatar" src="assets/images/chat.webp" width="700" height="700" alt="" decoding="async">
+    </button>
+
+    <div class="chat__panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" tabindex="-1" inert data-chat-panel>
+      <header class="chat__head">
+        <h2 class="chat__title" id="chat-title" data-i18n="chat.title">پاسخ به سؤالات</h2>
+        <button class="chat__close" type="button" aria-label="بستن گفتگو" data-i18n-attr="aria-label:chat.close" data-chat-close>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <use href="assets/icons/andrsrxn/sprite.svg#andrsrxn-x"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="chat__thread" role="log" aria-live="polite" data-chat-thread data-lenis-prevent>
+        <div class="chat__asks" data-chat-asks></div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/gsap/SplitText.min.js"></script>
+  <script defer src="assets/vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script defer src="assets/vendor/lenis/lenis.min.js"></script>
+  <script defer src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script defer src="assets/vendor/lottie/lottie_light.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
